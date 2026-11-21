@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#f1eee8">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="style.css?v=16">
+<link rel="stylesheet" href="style.css?v=18">
 </head>
 <body>
 
@@ -24,6 +24,7 @@
   <symbol id="i-sprache" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol>
   <symbol id="i-ort" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></symbol>
   <symbol id="i-telefon" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z"/></symbol>
+  <symbol id="i-hoch" viewBox="0 0 24 24"><path d="M6 14.5l6-6 6 6"/></symbol>
   <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6l8.5 7 8.5-7"/></symbol>
 </svg>
 
@@ -122,7 +123,14 @@
   <span class="logo"><svg class="ic"><use href="#i-haus"/></svg>Ferienwohnung Fichter</span>
   <span>© <span id="jahr"></span></span>
   <a href="impressum.html" data-t="impressum">Impressum &amp; Datenschutz</a>
+  <button type="button" class="hoch-link"><span data-t="nach_oben">Nach oben</span><svg class="ic"><use href="#i-hoch"/></svg></button>
 </footer>
+
+<!-- Schwebender Knopf: erscheint nach dem Titelfoto, der Ring zeigt, wie weit man gescrollt hat -->
+<button type="button" class="nach-oben" aria-label="Nach oben">
+  <svg class="ring" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="26"/></svg>
+  <svg class="ic" aria-hidden="true"><use href="#i-hoch"/></svg>
+</button>
 
 <dialog id="galerie" aria-label="Fotos">
   <button type="button" class="zu" aria-label="Schließen">×</button>
@@ -167,7 +175,7 @@
   </article>
 </template>
 
-<script src="daten.js?v=16"></script>
-<script src="app.js?v=16"></script>
+<script src="daten.js?v=18"></script>
+<script src="app.js?v=18"></script>
 </body>
 </html>

@@ -28,6 +28,7 @@ const TEXTE = {
     kontakt_text: "Am einfachsten buchen Sie direkt über FeWo-direkt. Bei Fragen erreichen Sie uns so:",
     kontakt_folgt: "Kontaktdaten folgen.",
     details: "Details & freie Termine",
+    nach_oben: "Nach oben",
     impressum: "Impressum & Datenschutz"
   },
   en: {
@@ -57,6 +58,7 @@ const TEXTE = {
     kontakt_text: "The easiest way to book is directly via FeWo-direkt. For questions you can reach us here:",
     kontakt_folgt: "Contact details will follow.",
     details: "Details & availability",
+    nach_oben: "Back to top",
     impressum: "Legal notice & privacy"
   },
   fr: {
@@ -86,6 +88,7 @@ const TEXTE = {
     kontakt_text: "Le plus simple est de réserver directement sur FeWo-direkt. Pour toute question :",
     kontakt_folgt: "Coordonnées à venir.",
     details: "Détails & disponibilités",
+    nach_oben: "Haut de page",
     impressum: "Mentions légales & confidentialité"
   }
 };
@@ -164,6 +167,7 @@ function zeige() {
   document.documentElement.lang = sprache;
   document.querySelectorAll("[data-lang]").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === sprache));
   document.querySelectorAll("[data-t]").forEach(el => el.textContent = t(el.dataset.t));
+  $(".nach-oben").setAttribute("aria-label", t("nach_oben"));
   document.querySelectorAll(".hinweis-sprache, .hinweis-klein").forEach(el => el.hidden = !t("nur_deutsch"));
 
   zeigeImpressionen();
@@ -469,5 +473,21 @@ let spalten = monateSichtbar();
 window.addEventListener("resize", () => {
   if (monateSichtbar() !== spalten) { spalten = monateSichtbar(); zeige(); }
 });
+
+// ---------- Nach oben ----------
+const nachOben = $(".nach-oben");
+const ring = nachOben.querySelector("circle");
+const umfang = 2 * Math.PI * 26;
+ring.style.strokeDasharray = umfang;
+function scrollStand() {
+  const max = document.documentElement.scrollHeight - innerHeight;
+  // Ab dem Seitenende übernimmt der Link „Nach oben“ in der Fußzeile.
+  const fussOben = $(".fuss").getBoundingClientRect().top;
+  nachOben.classList.toggle("sichtbar", scrollY > innerHeight * 0.6 && fussOben > innerHeight - 20);
+  ring.style.strokeDashoffset = umfang * (1 - (max > 0 ? scrollY / max : 0));
+}
+window.addEventListener("scroll", scrollStand, { passive: true });
+document.querySelectorAll(".nach-oben, .hoch-link").forEach(b => b.onclick = () => window.scrollTo({ top: 0, behavior: "smooth" }));
+scrollStand();
 
 start();

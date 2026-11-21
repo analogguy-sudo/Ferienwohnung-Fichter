@@ -208,6 +208,25 @@ body::after {
 .fuss .logo .ic { width: 26px; height: 26px; padding: 4px; }
 .fuss a { color: var(--ink-soft); }
 
+/* ---------- Nach oben (schwebend, mattes Glas wie bei Apple) ---------- */
+.nach-oben { position: fixed; right: max(20px, env(safe-area-inset-right)); bottom: max(22px, env(safe-area-inset-bottom)); z-index: 90;
+  display: grid; place-items: center; width: 56px; height: 56px; padding: 0; border: 0; border-radius: 50%; cursor: pointer;
+  color: var(--ink); background: rgba(250,248,244,.66); backdrop-filter: blur(20px) saturate(1.8); -webkit-backdrop-filter: blur(20px) saturate(1.8);
+  box-shadow: 0 0 0 1px rgba(22,21,19,.08), 0 10px 30px -6px rgba(22,21,19,.28);
+  opacity: 0; transform: translateY(16px) scale(.9); pointer-events: none;
+  transition: opacity .35s ease, transform .45s cubic-bezier(.2,.8,.2,1), background .2s, color .2s; }
+.nach-oben.sichtbar { opacity: 1; transform: none; pointer-events: auto; }
+.nach-oben:hover { background: var(--ink); color: var(--paper); }
+.nach-oben:active { transform: scale(.94); }
+.nach-oben .ic { width: 24px; height: 24px; stroke-width: 1.6; grid-area: 1 / 1; transition: transform .3s cubic-bezier(.2,.8,.2,1); }
+.nach-oben:hover .ic { transform: translateY(-2px); }
+.nach-oben .ring { grid-area: 1 / 1; width: 56px; height: 56px; transform: rotate(-90deg); }
+.nach-oben .ring circle { fill: none; stroke: var(--fels); stroke-width: 1.5; stroke-linecap: round; transition: stroke-dashoffset .1s linear; }
+.nach-oben:hover .ring circle { stroke: var(--paper); }
+.hoch-link { margin-left: auto; display: inline-flex; align-items: center; gap: .5rem; padding: 0; border: 0; background: none; color: var(--ink); cursor: pointer; font: inherit; letter-spacing: inherit; text-transform: inherit; }
+.hoch-link .ic { width: 18px; height: 18px; padding: 3px; border: 1px solid currentColor; border-radius: 50%; transition: transform .3s cubic-bezier(.2,.8,.2,1); }
+.hoch-link:hover .ic { transform: translateY(-3px); }
+
 /* ---------- Galerie ---------- */
 #galerie { width: 100vw; height: 100vh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: rgba(14,14,13,.97); }
 #galerie[open] { display: flex; align-items: center; justify-content: center; }
@@ -256,6 +275,9 @@ body.einfach .bereich h2 { margin-top: 2rem; }
   .lage, .kontakt-karte { grid-template-columns: 1fr; }
   .lage-bild { display: none; }
   .fuss { margin: 0 16px; }
+  .nach-oben { width: 48px; height: 48px; right: 14px; bottom: max(16px, env(safe-area-inset-bottom)); }
+  .nach-oben .ring { width: 48px; height: 48px; }
+  .nach-oben .ic { width: 20px; height: 20px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
