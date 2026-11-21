@@ -1,6 +1,6 @@
 # Ferienwohnungen (Seite für Alexanders Vater)
 
-Stand: 2. November 2026 – erste Version gebaut, noch nicht online.
+Stand: 21. November 2026 – **pausiert**. Testversion online: https://analogguy-sudo.github.io/Ferienwohnung-Fichter/ (für Google gesperrt). Design in Anlehnung an analogewelt.com.
 
 ## Entscheidungen (Antworten von Alexander, 2. November 2026)
 
@@ -42,6 +42,11 @@ Eine neue Webseite für die Ferienwohnungen von Alexanders Vater. Sie ersetzt di
 - **Impressum ausfüllen**: Name und Adresse sind drin (Ludwig Fichter, Von-Gienanth-Straße 9, 66996 Schönau). Es fehlen noch Telefon und E-Mail (auch in `daten.js`) – vor dem Veröffentlichen! Alexander hat am 2. November 2026 ausdrücklich um Erinnerung gebeten.
 - Einrichten nach `EINRICHTEN.md` (SQL, Funktion fewo-ical, FeWo-direkt verbinden).
 - Bei FeWo-direkt „Buchungsanfrage“ statt „Sofortbuchung“ einstellen, damit der Vater annehmen oder ablehnen kann.
+- **Preis-Text ändern**: Preise, Gäste usw. pflegt Alexander bei FeWo-direkt. Vorschlag (noch nicht umgesetzt): auf der Seite keinen Preis zeigen, statt „Preis auf Anfrage“ den Text „Aktuelle Preise bei FeWo-direkt“ neben dem Buchungsknopf. Automatisch von FeWo-direkt holen geht nicht (keine Schnittstelle, Nutzungsbedingungen).
+- **Gäste, Schlafzimmer, Größe**: einmal im Admin eintragen oder leer lassen (dann erscheint nichts).
+- **Fotos der Wohnungen** im Admin hochladen; FeWo-direkt-Link pro Wohnung eintragen (dann erscheinen Buchungsknopf und „Alle Bewertungen“).
+- Funktionen `fewo-ical` und `fewo-uebersetzen` sind noch nicht in Supabase eingerichtet (DeepL-Schlüssel fehlt).
+- Vorschau lokal: Der Projektordner liegt in iCloud, Python darf dort nicht lesen. `.claude/launch.json` startet den Server aus einer Kopie im Scratchpad; vorher mit rsync kopieren.
 
 ## Noch zu klären (vor dem Bauen fragen, inzwischen beantwortet)
 
