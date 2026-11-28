@@ -12,12 +12,52 @@
   --frei: #E2E6DA;
   --belegt: #9A4A33;
   --rule: rgba(110,100,90,.32);
+  --vorbei: #bdb6aa;
+  --knopf-hell: rgba(250,248,244,.96);   /* heller schwebender Knopf (Nach oben) */
+  --karte-rot: #8A3B27;                  /* Kontaktkarte: tiefes Buntsandstein-Rot */
 
   --display: "League Gothic", "Arial Narrow", Impact, sans-serif;
   --serif: "Crimson Pro", Georgia, "Times New Roman", serif;
   --edge: "Barlow Condensed", "Arial Narrow", sans-serif;
   --breite: 1240px;
   --rand: max(20px, calc((100% - var(--breite)) / 2));
+}
+/* Dunkle Ansicht: folgt dem Gerät (iPhone/Mac „Dunkel“), außer man wählt selbst über den Mond/Sonne-Knopf */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-thema="hell"]) {
+  --paper: #151412;
+    --paper-deep: #1C1A18;
+    --print: #211F1C;
+    --ink: #ECE7DF;
+    --ink-soft: #BDB6AC;
+    --amber: #ABA398;
+    --fels: #DA8467;
+    --fels-2: #E79A80;
+    --frei: #2B3328;
+    --belegt: #B4573C;
+    --rule: rgba(220,210,195,.2);
+    --vorbei: #5C5750;
+    --knopf-hell: rgba(33,31,28,.96);
+    --karte-rot: #6E2F1F;
+    color-scheme: dark;
+  }
+}
+:root[data-thema="dunkel"] {
+  --paper: #151412;
+  --paper-deep: #1C1A18;
+  --print: #211F1C;
+  --ink: #ECE7DF;
+  --ink-soft: #BDB6AC;
+  --amber: #ABA398;
+  --fels: #DA8467;
+  --fels-2: #E79A80;
+  --frei: #2B3328;
+  --belegt: #B4573C;
+  --rule: rgba(220,210,195,.2);
+  --vorbei: #5C5750;
+  --knopf-hell: rgba(33,31,28,.96);
+  --karte-rot: #6E2F1F;
+  color-scheme: dark;
 }
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
@@ -74,6 +114,11 @@ h1, h2, h3, h4 { font-family: var(--display); font-weight: 400; text-transform: 
 .schrift .aa span { font-size: .9rem; }
 .schrift .aa span + span { font-size: 1.25rem; }
 .schrift .wort { font-size: .88rem; text-transform: uppercase; letter-spacing: .1em; }
+
+/* Hell/Dunkel-Knopf (Mond bzw. Sonne) */
+.thema { display: inline-flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; opacity: .85; }
+.thema:hover { opacity: 1; }
+.thema .ic { width: 1.15rem; height: 1.15rem; }
 
 /* ---------- Feste Menüleiste (nach dem Titelbild) ---------- */
 .leiste { position: fixed; top: 0; left: 0; right: 0; z-index: 95; display: flex; align-items: center; gap: .5rem 2.2rem; padding: .7rem var(--rand);
@@ -165,7 +210,7 @@ h1, h2, h3, h4 { font-family: var(--display); font-weight: 400; text-transform: 
 .fotos[data-anzahl="4"] button:last-child { grid-column: span 2; }
 .fotos img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
 .fotos button:hover img { transform: scale(1.03); }
-.fotos .mehr { position: absolute; right: 10px; bottom: 10px; padding: .25rem .7rem; background: rgba(250,248,244,.92); color: var(--ink); font-family: var(--edge); letter-spacing: .12em; font-size: .9rem; }
+.fotos .mehr { position: absolute; right: 10px; bottom: 10px; padding: .25rem .7rem; background: var(--knopf-hell); color: var(--ink); font-family: var(--edge); letter-spacing: .12em; font-size: .9rem; }
 .fotos.leer { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .6rem; height: 300px; background: var(--paper-deep); color: var(--ink-soft); font-family: var(--edge); text-transform: uppercase; letter-spacing: .14em; font-size: .95rem; }
 .fotos.leer .ic { width: 30px; height: 30px; color: var(--amber); }
 
@@ -197,11 +242,11 @@ h1, h2, h3, h4 { font-family: var(--display); font-weight: 400; text-transform: 
 .tag { aspect-ratio: 1; display: flex; align-items: center; justify-content: center; }
 .tag.frei { background: var(--frei); }
 .tag.belegt { background: var(--belegt) repeating-linear-gradient(135deg, transparent 0 4px, rgba(255,255,255,.18) 4px 6px); color: #fff; }
-.tag.vorbei { color: #bdb6aa; }
+.tag.vorbei { color: var(--vorbei); }
 .legende { display: flex; align-items: center; gap: .4rem; margin: 0; font-size: .92rem; color: var(--ink-soft); }
 .punkt { width: 12px; height: 12px; margin-left: .8rem; }
 .punkt:first-child { margin-left: 0; }
-.punkt.frei { background: var(--frei); border: 1px solid #c8cebc; }
+.punkt.frei { background: var(--frei); border: 1px solid var(--rule); }
 .punkt.belegt { background: var(--belegt) repeating-linear-gradient(135deg, transparent 0 2px, rgba(255,255,255,.3) 2px 3px); }
 
 /* ---------- Impressionen ---------- */
@@ -243,15 +288,15 @@ h1, h2, h3, h4 { font-family: var(--display); font-weight: 400; text-transform: 
 .lage-bild { margin: 0; }
 .lage-bild img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
 .lage-bild figcaption { margin-top: .5rem; font-family: var(--edge); text-transform: uppercase; letter-spacing: .14em; font-size: .9rem; color: var(--amber); }
-.kontakt-karte { display: grid; grid-template-columns: 1.2fr 1fr; gap: clamp(2rem, 5vw, 4rem); align-items: center; padding: clamp(2rem, 5vw, 4rem); background: var(--ink); color: var(--paper); }
-.kontakt-karte .kicker { color: #b9b2a6; }
-.kontakt-karte .kicker::before { color: var(--paper); }
+.kontakt-karte { display: grid; grid-template-columns: 1.2fr 1fr; gap: clamp(2rem, 5vw, 4rem); align-items: center; padding: clamp(2rem, 5vw, 4rem); background: var(--karte-rot); color: #fff; }
+.kontakt-karte .kicker { color: #F2CDBE; }
+.kontakt-karte .kicker::before { color: #fff; }
 .kontakt-karte h2 { color: #fff; }
-.kontakt-karte p { opacity: .88; }
+.kontakt-karte p { opacity: .92; }
 .kontakt { display: flex; flex-direction: column; list-style: none; padding: 0; margin: 0; border-top: 1px solid rgba(255,255,255,.22); }
 .kontakt li { display: flex; align-items: center; gap: .9rem; padding: 1rem .2rem; border-bottom: 1px solid rgba(255,255,255,.22); }
 .kontakt a { color: #fff; text-decoration: none; }
-.kontakt .ic { color: #d89a83; }
+.kontakt .ic { color: #F2CDBE; }
 
 /* ---------- Fuß ---------- */
 .fuss { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 2rem; margin: 0 var(--rand); padding: 2rem 0; border-top: 1px solid var(--rule); color: var(--ink-soft); font-size: .95rem; }
@@ -268,7 +313,7 @@ h1, h2, h3, h4 { font-family: var(--display); font-weight: 400; text-transform: 
 /* ---------- Nach oben (schwebend, heller Knopf mit Schatten) ---------- */
 .nach-oben { position: fixed; right: max(20px, env(safe-area-inset-right)); bottom: max(22px, env(safe-area-inset-bottom)); z-index: 90;
   display: grid; place-items: center; width: 56px; height: 56px; padding: 0; border: 0; border-radius: 50%; cursor: pointer;
-  color: var(--ink); background: rgba(250,248,244,.96);
+  color: var(--ink); background: var(--knopf-hell);
   box-shadow: 0 0 0 1px rgba(22,21,19,.08), 0 10px 30px -6px rgba(22,21,19,.28);
   opacity: 0; transform: translateY(16px) scale(.9); pointer-events: none;
   transition: opacity .35s ease, transform .45s cubic-bezier(.2,.8,.2,1), background .2s, color .2s; }
@@ -281,6 +326,8 @@ h1, h2, h3, h4 { font-family: var(--display); font-weight: 400; text-transform: 
 .nach-oben .ring circle { fill: none; stroke: var(--fels); stroke-width: 1.5; stroke-linecap: round; transition: stroke-dashoffset .1s linear; }
 .nach-oben:hover .ring circle { stroke: var(--paper); }
 .fuss .schrift { margin-left: auto; }
+.fuss .thema { margin-left: auto; }
+.fuss .thema + .schrift { margin-left: 0; }
 .hoch-link { display: inline-flex; align-items: center; gap: .5rem; padding: 0; border: 0; background: none; color: var(--ink); cursor: pointer; font: inherit; letter-spacing: inherit; text-transform: inherit; }
 .hoch-link .ic { width: 18px; height: 18px; padding: 3px; border: 1px solid currentColor; border-radius: 50%; transition: transform .3s cubic-bezier(.2,.8,.2,1); }
 .hoch-link:hover .ic { transform: translateY(-3px); }
@@ -311,6 +358,9 @@ body.einfach .bereich h2 { margin-top: 2rem; }
   .buchung { position: static; }
 }
 @media (max-width: 760px) {
+  .top .logo { font-size: 1.35rem; }
+  .top .sprachen button { padding: .1rem .15rem; }
+  .top .thema { width: 1.7rem; margin-left: -.3rem; }
   body { font-size: 1.12rem; }
   .top { padding: 1rem 16px; gap: .5rem 1rem; }
   .top::after { left: 16px; right: 16px; }

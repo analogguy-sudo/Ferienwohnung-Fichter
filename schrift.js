@@ -1,4 +1,5 @@
-// Schriftgröße in drei Stufen (normal, groß, sehr groß) für ältere und sehbehinderte Gäste.
+// Schriftgröße in drei Stufen (normal, groß, sehr groß) für ältere und sehbehinderte Gäste,
+// dazu Hell/Dunkel: folgt dem Gerät, außer man wählt selbst (wird gemerkt).
 // Wird im <head> geladen, damit die gespeicherte Stufe ohne Flackern gilt. Der Knopf hat die Klasse „schrift“.
 (function () {
   const html = document.documentElement;
@@ -41,4 +42,34 @@
     // Sprache wechselt: Beschriftung anpassen
     new MutationObserver(beschrifte).observe(html, { attributes: true, attributeFilter: ["lang"] });
   });
+
+  // ---------- Hell / Dunkel ----------
+  const dunkelGeraet = matchMedia("(prefers-color-scheme: dark)");
+  let thema = null;
+  try { thema = localStorage.getItem("thema"); } catch (e) {}
+  if (thema) html.dataset.thema = thema;
+  const istDunkel = () => html.dataset.thema ? html.dataset.thema === "dunkel" : dunkelGeraet.matches;
+  const THEMA_TEXT = {
+    de: ["Dunkle Ansicht", "Helle Ansicht"], en: ["Dark view", "Light view"], fr: ["Affichage sombre", "Affichage clair"]
+  };
+  function zeigeThema() {
+    const s = THEMA_TEXT[html.lang] ? html.lang : "de", d = istDunkel();
+    document.querySelectorAll(".thema").forEach(b => {
+      b.setAttribute("aria-label", THEMA_TEXT[s][d ? 1 : 0]);
+      b.title = THEMA_TEXT[s][d ? 1 : 0];
+      b.querySelector("use").setAttribute("href", d ? "#i-sonne" : "#i-mond");
+    });
+    const farbe = document.querySelector('meta[name="theme-color"]');
+    if (farbe) farbe.content = d ? "#151412" : "#f3eee6";
+  }
+  document.addEventListener("DOMContentLoaded", () => {
+    document.querySelectorAll(".thema").forEach(b => b.addEventListener("click", () => {
+      html.dataset.thema = istDunkel() ? "hell" : "dunkel";
+      try { localStorage.setItem("thema", html.dataset.thema); } catch (e) {}
+      zeigeThema();
+    }));
+    zeigeThema();
+    new MutationObserver(zeigeThema).observe(html, { attributes: true, attributeFilter: ["lang"] });
+  });
+  dunkelGeraet.addEventListener?.("change", zeigeThema);
 })();
