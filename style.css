@@ -66,13 +66,15 @@ body::after {
 .sprachen button { background: none; border: 0; border-bottom: 1px solid transparent; padding: .1rem .25rem; color: inherit; opacity: .8; font-size: .9rem; cursor: pointer; }
 .sprachen button[aria-pressed="true"] { opacity: 1; border-color: currentColor; }
 
-.schrift { display: inline-flex; align-items: center; gap: .5rem; padding: .35rem .7rem; border: 1px solid currentColor; background: none; color: inherit; cursor: pointer; font-family: var(--edge); font-weight: 600; line-height: 1; }
+/* Dezent wie die Sprachauswahl: feiner Trennstrich statt Rahmen, Klartext bleibt lesbar */
+.schrift { display: inline-flex; align-items: center; gap: .45rem; margin-left: -.6rem; padding: .15rem 0 .15rem 1rem; border: 0; border-left: 1px solid rgba(255,255,255,.4); background: none; color: inherit; cursor: pointer; font-family: var(--edge); font-weight: 600; line-height: 1; opacity: .85; }
+.schrift:hover { opacity: 1; }
+.schrift:hover .wort { text-decoration: underline; text-underline-offset: 4px; }
+body.einfach .schrift { border-left-color: var(--rule); }
 .schrift .aa { display: inline-flex; align-items: baseline; gap: .05rem; letter-spacing: 0; }
 .schrift .aa span { font-size: .9rem; }
 .schrift .aa span + span { font-size: 1.25rem; }
-.schrift .wort { font-size: .9rem; text-transform: uppercase; letter-spacing: .1em; }
-.schrift:hover { background: rgba(255,255,255,.15); }
-body.einfach .schrift:hover { background: var(--paper-deep); }
+.schrift .wort { font-size: .88rem; text-transform: uppercase; letter-spacing: .1em; }
 
 /* ---------- Titelblatt: Foto über die ganze Breite ---------- */
 .hero { position: relative; min-height: 100vh; min-height: 100svh; display: flex; align-items: flex-end; padding: 9rem var(--rand) 4.5rem; color: #fff; overflow: hidden; background: #2b2a26; }
@@ -309,6 +311,7 @@ body.einfach .bereich h2 { margin-top: 2rem; }
   .top::after { left: 16px; right: 16px; }
   .logo { font-size: 1.5rem; gap: .5rem; }
   .logo .ic { width: 28px; height: 28px; padding: 5px; }
+  .schrift { margin-left: 0; padding-left: 0; border-left: 0; }
   .menu { order: 3; width: 100%; flex-wrap: wrap; gap: .2rem 1.1rem; }
   .menu a { font-size: .92rem; letter-spacing: .08em; }
   /* Am Handy: Foto oben frei (das Dorf bleibt sichtbar), Text darunter auf Papier */
