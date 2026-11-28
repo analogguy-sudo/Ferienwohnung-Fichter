@@ -223,7 +223,6 @@ function zeige() {
   if (KONTAKT.email) eintrag("mail", KONTAKT.email, "mailto:" + KONTAKT.email);
   if (KONTAKT.adresse) eintrag("ort", KONTAKT.adresse);
   if (!kl.children.length) eintrag("mail", t("kontakt_folgt"));
-  beobachte();
 }
 
 function baueWohnung(w) {
@@ -505,63 +504,19 @@ function pruefeTitelbild() {
 heroFoto.addEventListener("load", pruefeTitelbild);
 pruefeTitelbild();
 
-// ---------- Sanftes Einblenden ----------
-// Inhalte blenden beim normalen Scrollen weich ein (nur Deckkraft, keine Bewegung – das bleibt in Safari ruhig).
-// Springt man über das Menü zu einem Bereich, ist dieser sofort vollständig da.
-// Ohne JavaScript oder bei „Bewegung reduzieren“ ist alles sofort sichtbar.
-const ruhig = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const EINBLENDEN = ".bereich-kopf, .sprung, .wohnung-kopf, .fotos, .beschreibung, .buchung, .kalender-box, .impressionen figure, .ausfluege li, .stimmen blockquote, .lage-bild, .kontakt-karte, .fakten li";
-const sichtbarBeobachter = "IntersectionObserver" in window && !ruhig ? new IntersectionObserver(eintraege => {
-  eintraege.forEach(e => {
-    if (!e.isIntersecting) return;
-    e.target.classList.add("da");
-    sichtbarBeobachter.unobserve(e.target);
-  });
-}, { rootMargin: "0px 0px -5% 0px", threshold: 0.05 }) : null;
-if (sichtbarBeobachter) document.documentElement.classList.add("gleiten");
-function beobachte() {
-  if (!sichtbarBeobachter) return;
-  document.querySelectorAll(EINBLENDEN).forEach(el => {
-    if (el.classList.contains("da") || el.dataset.beobachtet) return;
-    el.dataset.beobachtet = "1";
-    sichtbarBeobachter.observe(el);
-  });
-}
-// Sprung über einen Link (#lage, #ausfluege …): Ziel und alles darüber sofort zeigen, ohne Einblenden.
-function sofortZeigen(ziel) {
-  if (!ziel) return;
-  const unten = ziel.getBoundingClientRect().top + scrollY + innerHeight * 1.5;
-  document.querySelectorAll("[data-beobachtet]:not(.da)").forEach(el => {
-    if (el.getBoundingClientRect().top + scrollY < unten) {
-      el.classList.add("da", "sofort");
-      sichtbarBeobachter?.unobserve(el);
-    }
-  });
-}
-document.addEventListener("click", e => {
-  const a = e.target.closest('a[href^="#"]');
-  if (a && a.getAttribute("href").length > 1) sofortZeigen(document.querySelector(a.getAttribute("href")));
-});
-if (location.hash) addEventListener("load", () => sofortZeigen(document.querySelector(location.hash)));
-
 // ---------- Nach oben ----------
 const nachOben = $(".nach-oben");
 const ring = nachOben.querySelector("circle");
 const umfang = 2 * Math.PI * 26;
 ring.style.strokeDasharray = umfang;
-let letztesY = scrollY, schriftDa = true;
 function scrollStand() {
   const max = document.documentElement.scrollHeight - innerHeight;
   // Ab dem Seitenende übernimmt der Link „Nach oben“ in der Fußzeile.
   const fussOben = $(".fuss").getBoundingClientRect().top;
   nachOben.classList.toggle("sichtbar", scrollY > innerHeight * 0.6 && fussOben > innerHeight - 20);
-  // Der schwebende Schrift-Knopf: oben immer da; beim Runterscrollen weicht er (damit er keinen Text verdeckt),
-  // beim Hochscrollen kommt er zurück – wie die Leiste in Safari. Am Seitenende übernimmt die Fußzeile.
-  const runter = scrollY > letztesY + 2, hoch = scrollY < letztesY - 2;
-  if (scrollY < innerHeight * 0.5 || hoch) schriftDa = true;
-  else if (runter) schriftDa = false;
-  letztesY = scrollY;
-  $(".schrift.schwebend").classList.toggle("weg", !schriftDa || fussOben <= innerHeight - 20);
+  // Der schwebende Schrift-Knopf ist nur oben auf dem Titelbild zu sehen (danach würde er Text verdecken);
+  // weiter unten steht derselbe Knopf in der Fußzeile. Kein Hin und Her beim Scrollen.
+  $(".schrift.schwebend").classList.toggle("weg", scrollY > innerHeight * 0.5);
   ring.style.strokeDashoffset = umfang * (1 - (max > 0 ? scrollY / max : 0));
 }
 window.addEventListener("scroll", scrollStand, { passive: true });
