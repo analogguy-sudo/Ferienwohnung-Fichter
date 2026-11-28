@@ -3,6 +3,9 @@
 // Wird im <head> geladen, damit die gespeicherte Stufe ohne Flackern gilt. Der Knopf hat die Klasse „schrift“.
 (function () {
   const html = document.documentElement;
+  html.classList.add("js");
+  // Titelbild-Ausschnitt vom letzten Besuch sofort setzen (app.js prüft ihn danach)
+  try { const y = localStorage.getItem("titelY"); if (y !== null) html.style.setProperty("--titel-y", y + "%"); } catch (e) {}
   const FAKTOR = [1, 1.125, 1.25];
   let stufe = 1;
   try { stufe = Number(localStorage.getItem("schrift")) || 1; } catch (e) {}

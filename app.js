@@ -169,8 +169,6 @@ async function start() {
   impressionen = i;
   stimmen = s;
   einstellungen = Object.fromEntries(e.map(x => [x.schluessel, x.wert]));
-  const y = einstellungen.titelbild?.y;
-  if (typeof y === "number") heroFoto.style.objectPosition = "50% " + y + "%";
   zeige();
 }
 
@@ -504,6 +502,25 @@ function pruefeTitelbild() {
 }
 heroFoto.addEventListener("load", pruefeTitelbild);
 pruefeTitelbild();
+
+// Titelbild erst zeigen, wenn es geladen UND richtig ausgerichtet ist – dann einmal weich einblenden.
+// Den Ausschnitt (im Admin per Regler) merkt sich der Browser, damit er beim nächsten Besuch sofort stimmt.
+let titelAusschnitt = false, titelGeladen = false;
+try { titelAusschnitt = localStorage.getItem("titelY") !== null; } catch (e) {}
+const titelZeigen = () => { if (titelAusschnitt && titelGeladen) heroFoto.classList.add("bereit"); };
+lade("fewo_einstellungen?select=wert&schluessel=eq.titelbild")
+  .then(([e]) => {
+    const y = e?.wert?.y;
+    if (typeof y !== "number") return;
+    document.documentElement.style.setProperty("--titel-y", y + "%");
+    try { localStorage.setItem("titelY", y); } catch (err) {}
+  })
+  .catch(() => {})
+  .finally(() => { titelAusschnitt = true; titelZeigen(); });
+const titelBildDa = () => { if (heroFoto.complete && heroFoto.naturalWidth) { titelGeladen = true; titelZeigen(); } };
+heroFoto.addEventListener("load", titelBildDa);
+titelBildDa();
+setTimeout(() => heroFoto.classList.add("bereit"), 3000);   // zur Sicherheit: spätestens nach 3 s zeigen
 
 // ---------- Feste Menüleiste ----------
 // Erscheint, sobald das Titelbild vorbei ist. Mit Abstand zwischen Ein- und Ausblenden,

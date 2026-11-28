@@ -131,7 +131,10 @@ h1, h2, h3, h4 { font-family: var(--display); font-weight: 400; text-transform: 
 
 /* ---------- Titelblatt: Foto über die ganze Breite ---------- */
 .hero { position: relative; min-height: 100vh; min-height: 100svh; display: flex; align-items: flex-end; padding: 9rem var(--rand) 4.5rem; color: #fff; overflow: hidden; background: #2b2a26; }
-.hero-foto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
+.hero-foto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% var(--titel-y, 40%); }
+/* Mit Skript: erst zeigen, wenn Bild und Ausschnitt bereit sind (kein Rutschen), dann weich einblenden */
+.js .hero-foto { opacity: 0; transition: opacity .6s ease; }
+.js .hero-foto.bereit { opacity: 1; }
 .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,10,9,.45) 0%, rgba(10,10,9,.05) 28%, rgba(10,10,9,.15) 50%, rgba(10,10,9,.72) 100%), linear-gradient(90deg, rgba(10,10,9,.45) 0%, rgba(10,10,9,0) 60%); }
 .hero-inhalt { position: relative; z-index: 1; max-width: 720px; animation: hoch .9s ease both; }
 .hero .kicker { color: rgba(255,255,255,.85); }
