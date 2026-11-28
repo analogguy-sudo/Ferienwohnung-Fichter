@@ -193,6 +193,14 @@ body::after {
 .impressionen button:hover img { transform: scale(1.03); }
 .impressionen figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 1.6rem .8rem .6rem; pointer-events: none; background: linear-gradient(transparent, rgba(10,10,9,.55)); color: #fff; font-family: var(--edge); text-transform: uppercase; letter-spacing: .12em; font-size: .78rem; }
 
+/* ---------- Ausflugsziele ---------- */
+.ausfluege { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 2.5rem; list-style: none; padding: 0; margin: 0; }
+.ausfluege li { padding: 1.4rem 0 1.6rem; border-top: 1px solid var(--rule); }
+.ausfluege .nr { font-family: var(--edge); letter-spacing: .14em; font-size: .85rem; color: var(--fels); }
+.ausfluege h3 { font-size: 1.9rem; margin: .3rem 0 .2rem; }
+.ausfluege .ort { margin: 0 0 .6rem; font-family: var(--edge); text-transform: uppercase; letter-spacing: .12em; font-size: .8rem; color: var(--amber); }
+.ausfluege p:last-child { margin: 0; }
+
 /* ---------- Gästestimmen ---------- */
 .stimmen { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
 .stimmen blockquote { margin: 0; padding: 1.6rem; background: var(--print); border: 1px solid var(--rule); border-left: 3px solid var(--fels); }
@@ -263,6 +271,7 @@ body.einfach .bereich h2 { margin-top: 2rem; }
 /* ---------- Kleine Bildschirme ---------- */
 @media (max-width: 1000px) {
   .kalender { grid-template-columns: repeat(2, 1fr); }
+  .ausfluege { grid-template-columns: repeat(2, 1fr); }
   .wohnung-inhalt { grid-template-columns: 1fr; }
   .buchung { position: static; }
 }
@@ -298,6 +307,7 @@ body.einfach .bereich h2 { margin-top: 2rem; }
   .fotos[data-anzahl="2"] button:not(.gross) { grid-column: 1 / -1; grid-row: auto; }
   .fotos[data-anzahl="1"] { grid-template-rows: 280px; }
   .ausstattung { grid-template-columns: 1fr; }
+  .ausfluege { grid-template-columns: 1fr; }
   .kalender { grid-template-columns: 1fr; }
   .lage, .kontakt-karte { grid-template-columns: 1fr; }
   .lage-bild { order: -1; }

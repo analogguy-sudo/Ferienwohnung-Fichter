@@ -4,6 +4,7 @@ const TEXTE = {
   de: {
     nav_wohnungen: "Wohnungen", nav_impressionen: "Impressionen", nav_lage: "Lage", nav_kontakt: "Kontakt",
     kicker_impressionen: "Die Gegend", titel_impressionen: "Felsen, Wald & Burgen",
+    kicker_ausfluege: "In der Nähe", titel_ausfluege: "Ausflugsziele",
     kicker_stimmen: "Gästestimmen", titel_stimmen: "Das sagen unsere Gäste",
     stimmen_quelle: "über FeWo-direkt", alle_bewertungen: "Alle Bewertungen auf FeWo-direkt:",
     hero_kicker: "Dahner Felsenland · Pfälzerwald",
@@ -35,6 +36,7 @@ const TEXTE = {
   en: {
     nav_wohnungen: "Apartments", nav_impressionen: "Impressions", nav_lage: "Location", nav_kontakt: "Contact",
     kicker_impressionen: "The area", titel_impressionen: "Rocks, forest & castles",
+    kicker_ausfluege: "Nearby", titel_ausfluege: "Places to visit",
     kicker_stimmen: "Guest reviews", titel_stimmen: "What our guests say",
     stimmen_quelle: "via FeWo-direkt", alle_bewertungen: "All reviews on FeWo-direkt:",
     hero_kicker: "Dahner Felsenland · Palatinate Forest",
@@ -66,6 +68,7 @@ const TEXTE = {
   fr: {
     nav_wohnungen: "Appartements", nav_impressionen: "Impressions", nav_lage: "Situation", nav_kontakt: "Contact",
     kicker_impressionen: "La région", titel_impressionen: "Rochers, forêts & châteaux",
+    kicker_ausfluege: "À proximité", titel_ausfluege: "Idées d'excursions",
     kicker_stimmen: "Avis des hôtes", titel_stimmen: "Ce que disent nos hôtes",
     stimmen_quelle: "via FeWo-direkt", alle_bewertungen: "Tous les avis sur FeWo-direkt :",
     hero_kicker: "Dahner Felsenland · Forêt du Palatinat",
@@ -179,6 +182,7 @@ function zeige() {
   document.querySelectorAll(".hinweis-sprache, .hinweis-klein").forEach(el => el.hidden = !t("nur_deutsch"));
 
   zeigeImpressionen();
+  zeigeAusfluege();
   zeigeStimmen();
 
   // Sprungmarken zu den Wohnungen (bei nur zwei Wohnungen statt doppelter Übersichtskarten)
@@ -299,6 +303,26 @@ function zeigeImpressionen() {
       fig.append(cap);
     }
     box.append(fig);
+  });
+}
+
+function zeigeAusfluege() {
+  const liste = $("#ausflug-liste");
+  liste.textContent = "";
+  AUSFLUEGE.forEach((a, i) => {
+    const li = document.createElement("li");
+    const nr = document.createElement("span");
+    nr.className = "nr";
+    nr.textContent = String(i + 1).padStart(2, "0");
+    const h = document.createElement("h3");
+    h.textContent = a.name;
+    const ort = document.createElement("p");
+    ort.className = "ort";
+    ort.textContent = a.ort[sprache];
+    const text = document.createElement("p");
+    text.textContent = a.text[sprache];
+    li.append(nr, h, ort, text);
+    liste.append(li);
   });
 }
 
