@@ -588,13 +588,16 @@ function gleite(ziel) {
   if (ruhig) { window.scrollTo(0, ziel); return; }
   cancelAnimationFrame(gleitet);
   const start = scrollY, weg = ziel - start, beginn = performance.now();
-  const dauer = Math.min(1700, 1100 + Math.abs(weg) * 0.1);
-  // Spürbar langsam lösen, zügig gleiten, lange weich ausrollen (Quart-Kurve)
-  const kurve = x => x < .5 ? 8 * x * x * x * x : 1 - Math.pow(-2 * x + 2, 4) / 2;
+  // Feder wie bei Apple (kritisch gedämpft, ohne Nachwippen): sofort sanft los, kräftig, lange weich ausrollen.
+  // Antwortzeit wächst etwas mit der Strecke (0,6–0,8 s), fertig nach gut einer Sekunde.
+  const antwort = Math.min(.8, .6 + Math.abs(weg) / 20000);
+  const w = 2 * Math.PI / antwort;
   const schritt = jetzt => {
-    const x = Math.min(1, (jetzt - beginn) / dauer);
-    window.scrollTo(0, start + weg * kurve(x));
-    if (x < 1) gleitet = requestAnimationFrame(schritt);
+    const t = (jetzt - beginn) / 1000;
+    const rest = (1 + w * t) * Math.exp(-w * t);
+    if (rest * Math.abs(weg) < .5) { window.scrollTo(0, ziel); return; }
+    window.scrollTo(0, start + weg * (1 - rest));
+    gleitet = requestAnimationFrame(schritt);
   };
   gleitet = requestAnimationFrame(schritt);
 }
