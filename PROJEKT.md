@@ -46,6 +46,8 @@ Eine neue Webseite für die Ferienwohnungen von Alexanders Vater. Sie ersetzt di
 - **Gäste, Schlafzimmer, Größe**: einmal im Admin eintragen oder leer lassen (dann erscheint nichts).
 - **Fotos der Wohnungen** im Admin hochladen; FeWo-direkt-Link pro Wohnung eintragen (dann erscheinen Buchungsknopf und „Alle Bewertungen“).
 - Funktionen `fewo-ical` und `fewo-uebersetzen` sind noch nicht in Supabase eingerichtet (DeepL-Schlüssel fehlt).
+- **Belegungskalender ist auf der Seite ausgeblendet**, bis der Abgleich mit FeWo-direkt läuft. Danach im Admin (Reiter „Impressionen & Gästestimmen“) „Kalender auf der Seite zeigen“ einschalten.
+- Datenschutzerklärung ausbauen (Betroffenenrechte, Speicherort Supabase) – vor dem richtigen Start.
 - Vorschau lokal: Der Projektordner liegt in iCloud, Python darf dort nicht lesen. `.claude/launch.json` startet den Server aus einer Kopie im Scratchpad; vorher mit rsync kopieren.
 
 ## Noch zu klären (vor dem Bauen fragen, inzwischen beantwortet)

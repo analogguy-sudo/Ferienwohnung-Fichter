@@ -3,16 +3,17 @@
 const TEXTE = {
   de: {
     nav_wohnungen: "Wohnungen", nav_impressionen: "Impressionen", nav_lage: "Lage", nav_kontakt: "Kontakt",
-    kicker_impressionen: "Die Gegend", titel_impressionen: "Impressionen aus dem Dahner Felsenland",
+    kicker_impressionen: "Die Gegend", titel_impressionen: "Felsen, Wald & Burgen",
     kicker_stimmen: "Gästestimmen", titel_stimmen: "Das sagen unsere Gäste",
     stimmen_quelle: "über FeWo-direkt", alle_bewertungen: "Alle Bewertungen auf FeWo-direkt:",
     hero_kicker: "Dahner Felsenland · Pfälzerwald",
-    hero_titel: "Ankommen. Durchatmen. Urlaub.",
+    hero_titel: "Zwischen Felsen und Wald.",
     hero_text: "Zwei gemütliche Ferienwohnungen zwischen Wald und roten Sandsteinfelsen – ideal zum Wandern, Klettern und Durchatmen.",
     bildzeile: "Blick ins Tal im Herbst",
-    hero_knopf: "Wohnungen ansehen", hero_frei: "Freie Termine",
-    fakt_1: "2 Ferienwohnungen", fakt_2: "Freie Termine auf einen Blick", fakt_3: "Sicher buchen über FeWo-direkt",
-    kicker_wohnungen: "Unsere Wohnungen", titel_wohnungen: "Zwei Wohnungen, ein Zuhause auf Zeit",
+    hero_knopf: "Wohnungen ansehen", hero_frei: "Freie Termine", hero_lage: "Lage & Anfahrt",
+    zum_inhalt: "Zum Inhalt springen", lage_bildzeile: "Blick ins Tal im Herbst",
+    fakt_1: "2 Ferienwohnungen", fakt_2: "Im Herzen des Wasgaus", fakt_3: "Persönlich vermietet von Familie Fichter",
+    kicker_wohnungen: "Unsere Wohnungen", titel_wohnungen: "Zuhause auf Zeit",
     titel_lage: "So finden Sie uns", titel_kontakt: "Fragen? Wir helfen gern.",
     nur_deutsch: "",
     ausstattung: "Ausstattung", belegung: "Belegung", frei: "frei", belegt: "belegt",
@@ -33,16 +34,17 @@ const TEXTE = {
   },
   en: {
     nav_wohnungen: "Apartments", nav_impressionen: "Impressions", nav_lage: "Location", nav_kontakt: "Contact",
-    kicker_impressionen: "The area", titel_impressionen: "Impressions of the Dahner Felsenland",
+    kicker_impressionen: "The area", titel_impressionen: "Rocks, forest & castles",
     kicker_stimmen: "Guest reviews", titel_stimmen: "What our guests say",
     stimmen_quelle: "via FeWo-direkt", alle_bewertungen: "All reviews on FeWo-direkt:",
     hero_kicker: "Dahner Felsenland · Palatinate Forest",
-    hero_titel: "Arrive. Unwind. Holiday.",
+    hero_titel: "Between rocks and forest.",
     hero_text: "Two cosy holiday apartments between forest and red sandstone rocks – perfect for hiking, climbing and unwinding.",
     bildzeile: "View into the valley in autumn",
-    hero_knopf: "See the apartments", hero_frei: "Availability",
-    fakt_1: "2 holiday apartments", fakt_2: "Availability at a glance", fakt_3: "Secure booking via FeWo-direkt",
-    kicker_wohnungen: "Our apartments", titel_wohnungen: "Two apartments, your home away from home",
+    hero_knopf: "See the apartments", hero_frei: "Availability", hero_lage: "Location & directions",
+    zum_inhalt: "Skip to content", lage_bildzeile: "View into the valley in autumn",
+    fakt_1: "2 holiday apartments", fakt_2: "In the heart of the Wasgau", fakt_3: "Personally let by the Fichter family",
+    kicker_wohnungen: "Our apartments", titel_wohnungen: "A home away from home",
     titel_lage: "How to find us", titel_kontakt: "Questions? We're happy to help.",
     nur_deutsch: "Please note: the host only speaks German. Booking via FeWo-direkt is the easiest way.",
     ausstattung: "Amenities", belegung: "Availability", frei: "available", belegt: "booked",
@@ -63,16 +65,17 @@ const TEXTE = {
   },
   fr: {
     nav_wohnungen: "Appartements", nav_impressionen: "Impressions", nav_lage: "Situation", nav_kontakt: "Contact",
-    kicker_impressionen: "La région", titel_impressionen: "Impressions du Dahner Felsenland",
+    kicker_impressionen: "La région", titel_impressionen: "Rochers, forêts & châteaux",
     kicker_stimmen: "Avis des hôtes", titel_stimmen: "Ce que disent nos hôtes",
     stimmen_quelle: "via FeWo-direkt", alle_bewertungen: "Tous les avis sur FeWo-direkt :",
     hero_kicker: "Dahner Felsenland · Forêt du Palatinat",
-    hero_titel: "Arriver. Respirer. Profiter.",
+    hero_titel: "Entre rochers et forêt.",
     hero_text: "Deux appartements de vacances confortables entre forêt et rochers de grès rouge – idéal pour la randonnée, l'escalade et la détente.",
     bildzeile: "Vue sur la vallée en automne",
-    hero_knopf: "Voir les appartements", hero_frei: "Disponibilités",
-    fakt_1: "2 appartements de vacances", fakt_2: "Disponibilités en un coup d'œil", fakt_3: "Réservation sécurisée via FeWo-direkt",
-    kicker_wohnungen: "Nos appartements", titel_wohnungen: "Deux appartements, un chez-soi le temps des vacances",
+    hero_knopf: "Voir les appartements", hero_frei: "Disponibilités", hero_lage: "Situation & accès",
+    zum_inhalt: "Aller au contenu", lage_bildzeile: "Vue sur la vallée en automne",
+    fakt_1: "2 appartements de vacances", fakt_2: "Au cœur du Wasgau", fakt_3: "Loué personnellement par la famille Fichter",
+    kicker_wohnungen: "Nos appartements", titel_wohnungen: "Un chez-soi le temps des vacances",
     titel_lage: "Comment nous trouver", titel_kontakt: "Des questions ? Nous sommes là.",
     nur_deutsch: "Attention : le propriétaire ne parle qu'allemand. Le plus simple est de réserver via FeWo-direkt.",
     ausstattung: "Équipements", belegung: "Disponibilités", frei: "libre", belegt: "réservé",
@@ -99,6 +102,7 @@ let wohnungen = STANDARD_WOHNUNGEN;
 let belegt = [];
 let impressionen = [];
 let stimmen = [];
+let einstellungen = {};   // aus fewo_einstellungen, z. B. { titelbild: {y}, kalender: {sichtbar} }
 
 function waehleSprache() {
   const url = new URLSearchParams(location.search).get("lang");
@@ -154,12 +158,16 @@ async function start() {
     console.warn("Daten nicht geladen, zeige Platzhalter:", e);
   }
   // Getrennt geladen: fehlen diese Tabellen noch, bleiben die Wohnungen trotzdem sichtbar.
-  const [i, s] = await Promise.all([
+  const [i, s, e] = await Promise.all([
     lade("fewo_impressionen?select=pfad,text_de,text_en,text_fr&order=sort").catch(() => []),
-    lade("fewo_stimmen?select=text,name,monat&order=sort").catch(() => [])
+    lade("fewo_stimmen?select=text,name,monat&order=sort").catch(() => []),
+    lade("fewo_einstellungen?select=schluessel,wert").catch(() => [])
   ]);
   impressionen = i;
   stimmen = s;
+  einstellungen = Object.fromEntries(e.map(x => [x.schluessel, x.wert]));
+  const y = einstellungen.titelbild?.y;
+  if (typeof y === "number") heroFoto.style.objectPosition = "50% " + y + "%";
   zeige();
 }
 
@@ -173,9 +181,17 @@ function zeige() {
   zeigeImpressionen();
   zeigeStimmen();
 
-  const uebersicht = $("#uebersicht");
-  uebersicht.textContent = "";
-  wohnungen.forEach(w => uebersicht.append(baueKarte(w)));
+  // Sprungmarken zu den Wohnungen (bei nur zwei Wohnungen statt doppelter Übersichtskarten)
+  const sprung = $("#wohnung-sprung");
+  sprung.textContent = "";
+  wohnungen.forEach((w, i) => {
+    const a = document.createElement("a");
+    a.href = "#" + w.id;
+    a.innerHTML = "<span></span>";
+    a.querySelector("span").textContent = String(i + 1).padStart(2, "0");
+    a.append(" " + feld(w, "name"), icon("pfeil"));
+    sprung.append(a);
+  });
 
   const liste = $("#liste");
   liste.textContent = "";
@@ -203,46 +219,6 @@ function zeige() {
   if (KONTAKT.email) eintrag("mail", KONTAKT.email, "mailto:" + KONTAKT.email);
   if (KONTAKT.adresse) eintrag("ort", KONTAKT.adresse);
   if (!kl.children.length) eintrag("mail", t("kontakt_folgt"));
-}
-
-// Kleine Karte für die Übersicht oben, springt zur ausführlichen Wohnung.
-function baueKarte(w) {
-  const a = document.createElement("a");
-  a.className = "karte-w";
-  a.href = "#" + w.id;
-  const bild = document.createElement("div");
-  bild.className = "karte-bild";
-  const foto = (w.fotos || [])[0];
-  if (foto) bild.style.backgroundImage = "url('" + FOTO_URL + encodeURI(foto) + "')";
-  else { bild.classList.add("leer"); bild.append(icon("haus")); }
-
-  const text = document.createElement("div");
-  text.className = "karte-text";
-  const h = document.createElement("h3");
-  h.textContent = feld(w, "name");
-  const klein = document.createElement("p");
-  klein.className = "klein";
-  klein.textContent = [["gaeste", w.gaeste], ["schlafzimmer", w.schlafzimmer], ["qm", w.qm]].filter(([, v]) => v).map(([k, v]) => t(k, v)).join(" · ");
-
-  const fuss = document.createElement("div");
-  fuss.className = "karte-fuss";
-  const preis = document.createElement("p");
-  preis.style.margin = "0";
-  if (w.preis_ab) {
-    const b = document.createElement("strong");
-    b.textContent = Number(w.preis_ab).toLocaleString(sprache) + " €";
-    const n = document.createElement("span");
-    n.textContent = " " + t("pro_nacht");
-    preis.append(t("preis_ab") + " ", b, n);
-  } else preis.textContent = t("preis_anfrage");
-  const mehr = document.createElement("span");
-  mehr.className = "mehr-link";
-  mehr.append(t("details"), icon("pfeil"));
-  fuss.append(preis, mehr);
-
-  text.append(h, klein, fuss);
-  a.append(bild, text);
-  return a;
 }
 
 function baueWohnung(w) {
@@ -286,7 +262,11 @@ function baueWohnung(w) {
     buchen.querySelector("span").textContent = t("anfragen");
   } else buchen.remove();
 
+  // Den Kalender erst zeigen, wenn er im Admin freigeschaltet ist (also mit FeWo-direkt abgeglichen wird).
+  const kalenderAn = !!einstellungen.kalender?.sichtbar;
   el.querySelector(".kalender-box").id = "kalender-" + w.id;
+  el.querySelector(".kalender-box").hidden = !kalenderAn;
+  el.querySelector(".frei-link").hidden = !kalenderAn;
   el.querySelector(".frei-link").href = "#kalender-" + w.id;
 
   baueFotos(el.querySelector(".fotos"), w);
@@ -305,7 +285,9 @@ function zeigeImpressionen() {
     const knopf = document.createElement("button");
     knopf.type = "button";
     const img = document.createElement("img");
-    img.src = FOTO_URL + encodeURI(b.pfad);
+    // Erst das kleine Vorschaubild laden; fehlt es (ältere Fotos), das große.
+    img.src = FOTO_URL + encodeURI(b.pfad.replace(/\.jpg$/, "-klein.jpg"));
+    img.onerror = () => { img.onerror = null; img.src = FOTO_URL + encodeURI(b.pfad); };
     img.alt = texte[i] || t("titel_impressionen");
     img.loading = "lazy";
     knopf.append(img);
@@ -462,7 +444,9 @@ function baueMonat(wohnung, versatz) {
     const tag = iso(new Date(erster.getFullYear(), erster.getMonth(), d));
     const s = document.createElement("span");
     s.textContent = d;
-    s.className = "tag " + (tag < heute ? "vorbei" : istBelegt(wohnung, tag) ? "belegt" : "frei");
+    const stand = tag < heute ? "vorbei" : istBelegt(wohnung, tag) ? "belegt" : "frei";
+    s.className = "tag " + stand;
+    if (stand !== "vorbei") s.setAttribute("aria-label", d + ". " + erster.toLocaleDateString(sprache, { month: "long" }) + ": " + t(stand));
     raster.append(s);
   }
   div.append(raster);
@@ -482,10 +466,6 @@ function pruefeTitelbild() {
 }
 heroFoto.addEventListener("load", pruefeTitelbild);
 pruefeTitelbild();
-// Bildausschnitt (oben/unten), im Admin per Regler eingestellt.
-lade("fewo_einstellungen?select=wert&schluessel=eq.titelbild")
-  .then(([e]) => { if (e && typeof e.wert.y === "number") heroFoto.style.objectPosition = "50% " + e.wert.y + "%"; })
-  .catch(() => {});
 
 // ---------- Nach oben ----------
 const nachOben = $(".nach-oben");

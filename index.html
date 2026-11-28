@@ -5,13 +5,25 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex"><!-- Testversion: vor dem richtigen Start entfernen -->
 <title>Ferienwohnung Fichter</title>
-<meta name="description" content="Zwei Ferienwohnungen der Familie Fichter – Fotos, Ausstattung, Preise und freie Termine.">
-<meta name="theme-color" content="#f1eee8">
+<meta name="description" content="Zwei Ferienwohnungen in Schönau im Dahner Felsenland, mitten im Pfälzerwald – zwischen Wald, Burgen und roten Sandsteinfelsen.">
+<meta name="theme-color" content="#f3eee6">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<!-- Vorschau beim Teilen (WhatsApp, iMessage, Facebook) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ferienwohnung Fichter">
+<meta property="og:title" content="Ferienwohnung Fichter – Dahner Felsenland">
+<meta property="og:description" content="Zwei Ferienwohnungen in Schönau, mitten im Pfälzerwald – zwischen Wald, Burgen und roten Sandsteinfelsen.">
+<meta property="og:url" content="https://analogguy-sudo.github.io/Ferienwohnung-Fichter/">
+<meta property="og:image" content="https://analogguy-sudo.github.io/Ferienwohnung-Fichter/bilder/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="style.css?v=21">
+<link rel="stylesheet" href="style.css?v=22">
 </head>
 <body>
+<a class="sprunglink" href="#wohnungen" data-t="zum_inhalt">Zum Inhalt springen</a>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-gast" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></symbol>
@@ -43,6 +55,7 @@
   </div>
 </header>
 
+<main>
 <section id="start" class="hero">
   <img class="hero-foto" src="https://owbbsnujnkhyyqvagtai.supabase.co/storage/v1/object/public/fewo/seite/titelbild.jpg" onerror="this.onerror=null;this.src='bilder/titelbild.jpg'" alt="Landschaft im Dahner Felsenland" fetchpriority="high">
   <div class="hero-inhalt">
@@ -51,7 +64,7 @@
     <p class="hero-text" data-t="hero_text">Zwei gemütliche Ferienwohnungen für einen erholsamen Urlaub.</p>
     <div class="hero-knoepfe">
       <a class="knopf hell" href="#wohnungen"><span data-t="hero_knopf">Wohnungen ansehen</span><svg class="ic"><use href="#i-pfeil"/></svg></a>
-      <a class="knopf glas" href="#kalender-wohnung-1"><svg class="ic"><use href="#i-kalender"/></svg><span data-t="hero_frei">Freie Termine</span></a>
+      <a class="knopf glas" href="#lage"><svg class="ic"><use href="#i-ort"/></svg><span data-t="hero_lage">Lage &amp; Anfahrt</span></a>
     </div>
   </div>
   <p class="bildzeile" data-t="bildzeile">Blick ins Tal im Herbst</p>
@@ -59,8 +72,8 @@
 
 <ul class="fakten">
   <li><svg class="ic"><use href="#i-haus"/></svg><span data-t="fakt_1">2 Wohnungen</span></li>
-  <li><svg class="ic"><use href="#i-kalender"/></svg><span data-t="fakt_2">Freie Termine live</span></li>
-  <li><svg class="ic"><use href="#i-haken"/></svg><span data-t="fakt_3">Sicher buchen über FeWo-direkt</span></li>
+  <li><svg class="ic"><use href="#i-ort"/></svg><span data-t="fakt_2">Im Herzen des Wasgaus</span></li>
+  <li><svg class="ic"><use href="#i-haken"/></svg><span data-t="fakt_3">Persönlich vermietet von Familie Fichter</span></li>
 </ul>
 
 <p class="hinweis-sprache" data-t="nur_deutsch" hidden></p>
@@ -70,7 +83,7 @@
     <p class="kicker" data-t="kicker_wohnungen">Unsere Wohnungen</p>
     <h2 data-t="titel_wohnungen">Zwei Wohnungen, ein Zuhause auf Zeit</h2>
   </div>
-  <div id="uebersicht" class="uebersicht"></div>
+  <nav id="wohnung-sprung" class="sprung" aria-label="Wohnungen"></nav>
   <div id="liste"></div>
 </section>
 
@@ -103,7 +116,10 @@
         <a id="karte-apple" class="knopf rand" target="_blank" rel="noopener"><span data-t="karte_apple">Apple Karten</span><svg class="ic"><use href="#i-pfeil"/></svg></a>
       </div>
     </div>
-    <div class="lage-bild" aria-hidden="true"><svg class="ic"><use href="#i-ort"/></svg></div>
+    <figure class="lage-bild">
+      <img src="bilder/titelbild.jpg" alt="Blick von den Felsen ins Tal, im Herbst" loading="lazy">
+      <figcaption data-t="lage_bildzeile">Blick ins Tal im Herbst</figcaption>
+    </figure>
   </div>
 </section>
 
@@ -118,10 +134,11 @@
     <ul id="kontaktliste" class="kontakt"></ul>
   </div>
 </section>
+</main>
 
 <footer class="fuss">
   <span class="logo"><svg class="ic"><use href="#i-haus"/></svg>Ferienwohnung Fichter</span>
-  <span>© <span id="jahr"></span></span>
+  <span>© <span id="jahr"></span> Ludwig Fichter · Schönau (Pfalz)</span>
   <a href="impressum.html" data-t="impressum">Impressum &amp; Datenschutz</a>
   <button type="button" class="hoch-link"><span data-t="nach_oben">Nach oben</span><svg class="ic"><use href="#i-hoch"/></svg></button>
 </footer>
@@ -158,10 +175,10 @@
         <p class="preis"><span class="preis-ab"></span><strong class="preis-betrag"></strong><span class="preis-nacht"></span></p>
         <p class="mindest"></p>
         <a class="knopf buchen" target="_blank" rel="noopener"><span data-t="buchen">Bei FeWo-direkt buchen</span><svg class="ic"><use href="#i-pfeil"/></svg></a>
-        <a class="knopf rand frei-link"><svg class="ic"><use href="#i-kalender"/></svg><span data-t="hero_frei">Freie Termine</span></a>
+        <a class="knopf rand frei-link" hidden><svg class="ic"><use href="#i-kalender"/></svg><span data-t="hero_frei">Freie Termine</span></a>
       </aside>
     </div>
-    <div class="kalender-box">
+    <div class="kalender-box" hidden>
       <div class="kalender-kopf">
         <h4 data-t="belegung">Belegung</h4>
         <p class="legende"><span class="punkt frei"></span><span data-t="frei">frei</span><span class="punkt belegt"></span><span data-t="belegt">belegt</span></p>
@@ -175,7 +192,7 @@
   </article>
 </template>
 
-<script src="daten.js?v=21"></script>
-<script src="app.js?v=21"></script>
+<script src="daten.js?v=22"></script>
+<script src="app.js?v=22"></script>
 </body>
 </html>

@@ -152,11 +152,17 @@ input[type=range]{padding:0}
     <input id="neuesTitelbild" type="file" accept="image/*">
     <button id="titelZurueck" type="button" class="alt">Standardbild wiederherstellen</button>
 
+    <h2>Belegungskalender</h2>
+    <label class="haken-einzeln"><input id="kalenderSichtbar" type="checkbox"> Kalender auf der Seite zeigen</label>
+    <p class="note">Erst einschalten, wenn der Abgleich mit FeWo-direkt läuft. Sonst stehen dort gebuchte Tage als „frei“.</p>
+
     <h2>Impressionen (Fotos der Gegend)</h2>
     <p class="note">Nur eigene Fotos oder solche, bei denen der Fotograf zugestimmt hat. Die Bildunterschrift auf Deutsch eintragen; Englisch und Französisch werden beim Speichern übersetzt (wenn DeepL eingerichtet ist, sonst steht überall der deutsche Text).</p>
     <div id="impListe" class="note"></div>
     <label for="neueImpressionen">Fotos hinzufügen (mehrere möglich)</label>
     <input id="neueImpressionen" type="file" accept="image/*" multiple>
+    <button id="vorschauErzeugen" type="button" class="alt">Kleine Vorschaubilder für alle Fotos erzeugen</button>
+    <p class="note">Die Fotowand lädt kleine Vorschaubilder (schneller am Handy), das große Foto erst beim Antippen. Neue Fotos bekommen sie automatisch, für ältere einmal auf den Knopf drücken.</p>
 
     <h2>Gästestimmen</h2>
     <p class="note">Kurze Sätze aus Bewertungen bei FeWo-direkt, <strong>wörtlich</strong> abschreiben (kürzen ist okay, ändern nicht). Nur Vorname oder Initial, z. B. „Sabine aus Köln“. Die Zitate erscheinen in allen Sprachen im Original.</p>
@@ -189,7 +195,7 @@ let wohnungen=[],aktiv=null,seite=false;
 
 $("haken").innerHTML=Object.entries(AUSSTATTUNG).map(([k,v])=>'<label><input type="checkbox" value="'+k+'"> '+v.de+'</label>').join("");
 
-function view(on){$("login").hidden=on;$("editor").hidden=!on;if(on){ladeWohnungen();ladeImpressionen();ladeStimmen();zeigeTitelbild()}}
+function view(on){$("login").hidden=on;$("editor").hidden=!on;if(on){ladeWohnungen();ladeImpressionen();ladeStimmen();zeigeTitelbild();ladeKalenderSchalter()}}
 db.auth.onAuthStateChange((_e,s)=>view(!!s));
 db.auth.getSession().then(({data})=>view(!!data.session));
 
@@ -451,7 +457,7 @@ async function ladeImpressionen(){
       if(!confirm("Dieses Foto löschen?"))return;
       const r=await db.from("fewo_impressionen").delete().eq("id",b.id);
       if(r.error)return msg("Fehler: "+r.error.message);
-      await db.storage.from("fewo").remove([b.pfad]);msg("Foto gelöscht.");ladeImpressionen();
+      await db.storage.from("fewo").remove([b.pfad,kleinPfad(b.pfad)]);msg("Foto gelöscht.");ladeImpressionen();
     });
     rechts.append(ein,knoepfe);z.append(im,rechts);box.append(z);
   });
@@ -477,12 +483,43 @@ $("neueImpressionen").onchange=async()=>{
       const p="impressionen/"+crypto.randomUUID()+".jpg";
       const up=await db.storage.from("fewo").upload(p,await shrink(files[k]),{contentType:"image/jpeg"});
       if(up.error)throw up.error;
+      const klein=await db.storage.from("fewo").upload(kleinPfad(p),await shrink(files[k],900),{contentType:"image/jpeg"});
+      if(klein.error){await db.storage.from("fewo").remove([p]);throw klein.error}
       const r=await db.from("fewo_impressionen").insert({pfad:p,sort:++sort});
-      if(r.error){await db.storage.from("fewo").remove([p]);throw r.error}
+      if(r.error){await db.storage.from("fewo").remove([p,kleinPfad(p)]);throw r.error}
     }
     msg(files.length+" Foto(s) hinzugefügt.");
   }catch(e){msg("Fehler: "+(e.message||e))}
   finally{ein.value="";ein.disabled=false;ladeImpressionen()}
+};
+
+const kleinPfad=p=>p.replace(/\.jpg$/,"-klein.jpg");
+$("vorschauErzeugen").onclick=async()=>{
+  if(!impressionen?.length)return msg("Noch keine Fotos.");
+  const b=$("vorschauErzeugen");b.disabled=true;
+  try{
+    for(let k=0;k<impressionen.length;k++){
+      msg("Vorschaubild "+(k+1)+" von "+impressionen.length+" …");
+      const p=impressionen[k].pfad;
+      const r=await fetch(FOTO_URL+encodeURI(p));
+      if(!r.ok)throw new Error("Foto nicht ladbar: "+p);
+      await db.storage.from("fewo").remove([kleinPfad(p)]);
+      const up=await db.storage.from("fewo").upload(kleinPfad(p),await shrink(await r.blob(),900),{contentType:"image/jpeg"});
+      if(up.error)throw up.error;
+    }
+    msg("Fertig: "+impressionen.length+" Vorschaubilder erzeugt.");
+  }catch(e){msg("Fehler: "+(e.message||e))}finally{b.disabled=false}
+};
+
+// ---------- Belegungskalender ein/aus ----------
+async function ladeKalenderSchalter(){
+  const {data}=await db.from("fewo_einstellungen").select("wert").eq("schluessel","kalender").maybeSingle();
+  $("kalenderSichtbar").checked=!!data?.wert?.sichtbar;
+}
+$("kalenderSichtbar").onchange=async()=>{
+  const an=$("kalenderSichtbar").checked;
+  const r=await db.from("fewo_einstellungen").upsert({schluessel:"kalender",wert:{sichtbar:an},updated_at:new Date().toISOString()});
+  msg(r.error?"Fehler: "+r.error.message:(an?"Kalender wird auf der Seite gezeigt.":"Kalender ist auf der Seite ausgeblendet."));
 };
 
 // ---------- Gästestimmen ----------
