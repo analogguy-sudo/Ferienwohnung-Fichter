@@ -20,7 +20,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="style.css?v=42">
+<link rel="stylesheet" href="style.css?v=43">
 <script src="schrift.js?v=3"></script><!-- nach dem Stylesheet: braucht die fertige Grundgröße -->
 </head>
 <body>
@@ -72,6 +72,7 @@
     <button type="button" tabindex="-1" data-lang="en">EN</button>
     <button type="button" tabindex="-1" data-lang="fr">FR</button>
   </div>
+  <button type="button" tabindex="-1" class="schrift"><span class="aa" aria-hidden="true"><span>A</span><span>A</span></span><span class="wort">Schrift größer</span></button>
 </div>
 
 <main>
@@ -85,6 +86,7 @@
       <a class="knopf hell" href="#wohnungen"><span data-t="hero_knopf">Wohnungen ansehen</span><svg class="ic"><use href="#i-pfeil"/></svg></a>
       <a class="knopf glas" href="#lage"><svg class="ic"><use href="#i-ort"/></svg><span data-t="hero_lage">Lage &amp; Anfahrt</span></a>
     </div>
+    <button type="button" class="schrift im-titel"><span class="aa" aria-hidden="true"><span>A</span><span>A</span></span><span class="wort">Schrift größer</span></button>
   </div>
   <p class="bildzeile" data-t="bildzeile">Blick ins Tal im Herbst</p>
 </section>
@@ -171,9 +173,6 @@
   <button type="button" class="hoch-link"><span data-t="nach_oben">Nach oben</span><svg class="ic"><use href="#i-hoch"/></svg></button>
 </footer>
 
-<!-- Schrift größer: immer unten links sichtbar (für ältere und sehbehinderte Gäste) -->
-<button type="button" class="schrift schwebend"><span class="aa" aria-hidden="true"><span>A</span><span>A</span></span><span class="wort">Schrift größer</span></button>
-
 <!-- Schwebender Knopf: erscheint nach dem Titelfoto, der Ring zeigt, wie weit man gescrollt hat -->
 <button type="button" class="nach-oben" aria-label="Nach oben">
   <svg class="ring" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="26"/></svg>
@@ -224,6 +223,6 @@
 </template>
 
 <script src="daten.js?v=29"></script>
-<script src="app.js?v=42"></script>
+<script src="app.js?v=43"></script>
 </body>
 </html>

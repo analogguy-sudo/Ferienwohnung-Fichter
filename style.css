@@ -68,14 +68,9 @@ h1, h2, h3, h4 { font-family: var(--display); font-weight: 400; text-transform: 
 /* Schrift größer: als Glasknopf unten links und als Link in der Fußzeile */
 .schrift { display: inline-flex; align-items: center; gap: .45rem; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; font-family: var(--edge); font-weight: 600; line-height: 1; }
 .schrift:hover .wort { text-decoration: underline; text-underline-offset: 4px; }
-.schrift.schwebend { position: fixed; left: max(20px, env(safe-area-inset-left)); bottom: max(22px, env(safe-area-inset-bottom)); z-index: 90;
-  height: 56px; padding: 0 1.3rem; border-radius: 999px; color: var(--ink);
-  background: rgba(250,248,244,.96);   /* fast deckend statt Milchglas: Unschärfe kostet bei jedem Scrollbild Rechenzeit */
-  box-shadow: 0 0 0 1px rgba(22,21,19,.08), 0 10px 30px -6px rgba(22,21,19,.28);
-  transition: opacity .35s ease, transform .45s cubic-bezier(.2,.8,.2,1), background .2s, color .2s; }
-.schrift.schwebend:hover { background: var(--ink); color: var(--paper); }
-.schrift.schwebend:hover .wort { text-decoration: none; }
-.schrift.schwebend.weg { opacity: 0; transform: translateY(16px) scale(.9); pointer-events: none; }
+.schrift.im-titel { margin-top: 1.4rem; color: rgba(255,255,255,.9); }
+.leiste .schrift { padding-left: 1.2rem; border-left: 1px solid var(--rule); }
+.leiste .schrift:hover { color: var(--fels); }
 .schrift .aa { display: inline-flex; align-items: baseline; gap: .05rem; letter-spacing: 0; }
 .schrift .aa span { font-size: .9rem; }
 .schrift .aa span + span { font-size: 1.25rem; }
@@ -322,7 +317,9 @@ body.einfach .bereich h2 { margin-top: 2rem; }
   .top::after { left: 16px; right: 16px; }
   .logo { font-size: 1.5rem; gap: .5rem; }
   .logo .ic { width: 28px; height: 28px; padding: 5px; }
-  .schrift.schwebend { left: 14px; height: 48px; padding: 0 1rem; bottom: max(16px, env(safe-area-inset-bottom)); }
+  .schrift.im-titel { color: var(--ink); margin-top: 1.2rem; }
+  .leiste .schrift { padding-left: 0; border-left: 0; }
+  .leiste .schrift .wort { display: none; }   /* am Handy in der Leiste nur „aA“ (Platz); Klartext steht im Titel und in der Fußzeile */
   /* feste Leiste am Handy: Haus-Symbol links, Menü in einer Zeile zum Wischen, Sprache rechts */
   .leiste { gap: .8rem; padding: .55rem 16px; }
   .leiste .logo span { display: none; }
