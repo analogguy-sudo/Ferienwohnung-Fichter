@@ -10,12 +10,16 @@
     de: ["normal", "groß", "sehr groß"], en: ["normal", "large", "extra large"], fr: ["normale", "grande", "très grande"]
   };
   const TITEL = { de: "Schriftgröße", en: "Text size", fr: "Taille du texte" };
+  // Sichtbarer Klartext, damit jeder versteht, was der Knopf tut
+  const WORT = {
+    de: ["Schrift größer", "Schrift normal"], en: ["Larger text", "Normal text"], fr: ["Texte plus grand", "Texte normal"]
+  };
   function beschrifte() {
     const s = NAMEN[html.lang] ? html.lang : "de";
     document.querySelectorAll(".schrift").forEach(b => {
       const text = TITEL[s] + ": " + NAMEN[s][stufe - 1];
-      b.setAttribute("aria-label", text);
       b.title = text;
+      b.querySelector(".wort").textContent = WORT[s][stufe === 3 ? 1 : 0];
     });
   }
   document.addEventListener("DOMContentLoaded", () => {

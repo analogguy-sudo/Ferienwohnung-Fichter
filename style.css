@@ -66,9 +66,11 @@ body::after {
 .sprachen button { background: none; border: 0; border-bottom: 1px solid transparent; padding: .1rem .25rem; color: inherit; opacity: .8; font-size: .9rem; cursor: pointer; }
 .sprachen button[aria-pressed="true"] { opacity: 1; border-color: currentColor; }
 
-.schrift { display: inline-flex; align-items: baseline; gap: .1rem; padding: .25rem .55rem; border: 1px solid currentColor; background: none; color: inherit; cursor: pointer; font-family: var(--edge); font-weight: 600; letter-spacing: .04em; line-height: 1; }
-.schrift span { font-size: .95rem; }
-.schrift span + span { font-size: 1.2rem; }
+.schrift { display: inline-flex; align-items: center; gap: .5rem; padding: .35rem .7rem; border: 1px solid currentColor; background: none; color: inherit; cursor: pointer; font-family: var(--edge); font-weight: 600; line-height: 1; }
+.schrift .aa { display: inline-flex; align-items: baseline; gap: .05rem; letter-spacing: 0; }
+.schrift .aa span { font-size: .9rem; }
+.schrift .aa span + span { font-size: 1.25rem; }
+.schrift .wort { font-size: .9rem; text-transform: uppercase; letter-spacing: .1em; }
 .schrift:hover { background: rgba(255,255,255,.15); }
 body.einfach .schrift:hover { background: var(--paper-deep); }
 
