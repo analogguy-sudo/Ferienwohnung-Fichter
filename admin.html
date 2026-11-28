@@ -375,19 +375,17 @@ function zeigeFotos(){
 // ---------- Titelbild ----------
 // Liegt immer unter demselben Namen im Foto-Ordner. Fehlt es, zeigt die Startseite bilder/titelbild.jpg.
 const TITEL="seite/titelbild.jpg";
-const TITEL_AUSSCHNITT="seite/titelbild.json";
 function setzeAusschnitt(y){["titelVorschau","titelVorschauHandy"].forEach(id=>$(id).style.objectPosition="50% "+y+"%")}
 $("titelY").oninput=()=>setzeAusschnitt($("titelY").value);
 $("titelYSpeichern").onclick=async()=>{
   msg("Ausschnitt wird gespeichert …");
-  const datei=new Blob([JSON.stringify({y:Number($("titelY").value)})],{type:"application/json"});
-  await db.storage.from("fewo").remove([TITEL_AUSSCHNITT]);
-  const up=await db.storage.from("fewo").upload(TITEL_AUSSCHNITT,datei,{contentType:"application/json",cacheControl:"60"});
-  msg(up.error?"Fehler: "+up.error.message:"Ausschnitt gespeichert. Auf der Startseite nach dem Neuladen zu sehen (spätestens nach einer Minute).");
+  const r=await db.from("fewo_einstellungen").upsert({schluessel:"titelbild",wert:{y:Number($("titelY").value)},updated_at:new Date().toISOString()});
+  msg(r.error?(r.error.code==="PGRST205"||/schema cache/.test(r.error.message)?"Noch nicht eingerichtet: Bitte sql/einstellungen.sql im SQL Editor ausführen.":"Fehler: "+r.error.message):"Ausschnitt gespeichert. Lade die Startseite neu, um ihn zu sehen.");
 };
 async function ladeAusschnitt(){
   let y=40;
-  try{const r=await fetch(FOTO_URL+TITEL_AUSSCHNITT+"?t="+Date.now());if(r.ok)y=(await r.json()).y??40}catch(_){}
+  const {data}=await db.from("fewo_einstellungen").select("wert").eq("schluessel","titelbild").maybeSingle();
+  if(data?.wert?.y!=null)y=data.wert.y;
   $("titelY").value=y;setzeAusschnitt(y);
 }
 function zeigeTitelbild(){

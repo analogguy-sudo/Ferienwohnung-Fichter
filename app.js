@@ -483,9 +483,8 @@ function pruefeTitelbild() {
 heroFoto.addEventListener("load", pruefeTitelbild);
 pruefeTitelbild();
 // Bildausschnitt (oben/unten), im Admin per Regler eingestellt.
-fetch(FOTO_URL + "seite/titelbild.json", { cache: "no-cache" })
-  .then(r => r.ok ? r.json() : null)
-  .then(a => { if (a && typeof a.y === "number") heroFoto.style.objectPosition = "50% " + a.y + "%"; })
+lade("fewo_einstellungen?select=wert&schluessel=eq.titelbild")
+  .then(([e]) => { if (e && typeof e.wert.y === "number") heroFoto.style.objectPosition = "50% " + e.wert.y + "%"; })
   .catch(() => {});
 
 // ---------- Nach oben ----------

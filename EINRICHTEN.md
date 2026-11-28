@@ -8,6 +8,7 @@ SQL Editor → New query → den ganzen Inhalt von `sql/ferienwohnungen.sql` ein
 Legt die Tabellen für Wohnungen, Belegung und Abgleich an, den Foto-Ordner `fewo` und den stündlichen Abgleich.
 
 Danach genauso `sql/impressionen_stimmen.sql` ausführen (Tabellen für Impressionen und Gästestimmen).
+Und `sql/einstellungen.sql` (Ausschnitt des Titelbilds).
 
 ## 2. Funktion für FeWo-direkt
 
