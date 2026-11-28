@@ -522,6 +522,12 @@ function pruefeLeiste() {
 window.addEventListener("scroll", pruefeLeiste, { passive: true });
 pruefeLeiste();
 
+// ---------- Neu laden: immer oben auf der Startseite ----------
+// Der Browser soll sich die Scroll-Position nicht merken, und ein alter #Abschnitt in der Adresse wird entfernt.
+if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+window.scrollTo(0, 0);
+
 // ---------- Weiches Gleiten zu den Bereichen ----------
 // Eigene, sanfte Bewegung statt des harten Sprungs des Browsers: langsam anfahren, gleiten, weich ankommen.
 // Dauer je nach Strecke 0,5–0,9 s. Scrollt oder tippt man dazwischen, hört sie sofort auf.
@@ -555,7 +561,6 @@ document.addEventListener("click", e => {
   // Landet man unterhalb des Titelbilds, ist die feste Leiste da – um ihre Höhe weniger weit scrollen
   const leisteH = oben > $(".hero").offsetHeight - 80 ? leiste.offsetHeight : 0;
   gleite(oben - leisteH);
-  history.replaceState(null, "", id === "#start" ? location.pathname + location.search : id);
 });
 
 // ---------- Nach oben ----------
