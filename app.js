@@ -556,6 +556,8 @@ function scrollStand() {
   // Ab dem Seitenende übernimmt der Link „Nach oben“ in der Fußzeile.
   const fussOben = $(".fuss").getBoundingClientRect().top;
   nachOben.classList.toggle("sichtbar", scrollY > innerHeight * 0.6 && fussOben > innerHeight - 20);
+  // Der schwebende Schrift-Knopf weicht am Seitenende dem gleichen Knopf in der Fußzeile.
+  $(".schrift.schwebend").classList.toggle("weg", fussOben <= innerHeight - 20);
   ring.style.strokeDashoffset = umfang * (1 - (max > 0 ? scrollY / max : 0));
 }
 window.addEventListener("scroll", scrollStand, { passive: true });

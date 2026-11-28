@@ -21,7 +21,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <script src="schrift.js?v=2"></script>
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="style.css?v=34">
+<link rel="stylesheet" href="style.css?v=35">
 </head>
 <body>
 <a class="sprunglink" href="#wohnungen" data-t="zum_inhalt">Zum Inhalt springen</a>
@@ -55,7 +55,6 @@
     <button type="button" data-lang="en">EN</button>
     <button type="button" data-lang="fr">FR</button>
   </div>
-  <button type="button" class="schrift"><span class="aa" aria-hidden="true"><span>A</span><span>A</span></span><span class="wort">Schrift größer</span></button>
 </header>
 
 <main>
@@ -151,8 +150,12 @@
   <span class="logo"><svg class="ic"><use href="#i-haus"/></svg>Ferienwohnung Fichter</span>
   <span>© <span id="jahr"></span> Ludwig Fichter · Schönau (Pfalz)</span>
   <a href="impressum.html" data-t="impressum">Impressum &amp; Datenschutz</a>
+  <button type="button" class="schrift"><span class="aa" aria-hidden="true"><span>A</span><span>A</span></span><span class="wort">Schrift größer</span></button>
   <button type="button" class="hoch-link"><span data-t="nach_oben">Nach oben</span><svg class="ic"><use href="#i-hoch"/></svg></button>
 </footer>
+
+<!-- Schrift größer: immer unten links sichtbar (für ältere und sehbehinderte Gäste) -->
+<button type="button" class="schrift schwebend"><span class="aa" aria-hidden="true"><span>A</span><span>A</span></span><span class="wort">Schrift größer</span></button>
 
 <!-- Schwebender Knopf: erscheint nach dem Titelfoto, der Ring zeigt, wie weit man gescrollt hat -->
 <button type="button" class="nach-oben" aria-label="Nach oben">
@@ -204,6 +207,6 @@
 </template>
 
 <script src="daten.js?v=29"></script>
-<script src="app.js?v=30"></script>
+<script src="app.js?v=35"></script>
 </body>
 </html>
