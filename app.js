@@ -551,13 +551,19 @@ const nachOben = $(".nach-oben");
 const ring = nachOben.querySelector("circle");
 const umfang = 2 * Math.PI * 26;
 ring.style.strokeDasharray = umfang;
+let letztesY = scrollY, schriftDa = true;
 function scrollStand() {
   const max = document.documentElement.scrollHeight - innerHeight;
   // Ab dem Seitenende übernimmt der Link „Nach oben“ in der Fußzeile.
   const fussOben = $(".fuss").getBoundingClientRect().top;
   nachOben.classList.toggle("sichtbar", scrollY > innerHeight * 0.6 && fussOben > innerHeight - 20);
-  // Der schwebende Schrift-Knopf weicht am Seitenende dem gleichen Knopf in der Fußzeile.
-  $(".schrift.schwebend").classList.toggle("weg", fussOben <= innerHeight - 20);
+  // Der schwebende Schrift-Knopf: oben immer da; beim Runterscrollen weicht er (damit er keinen Text verdeckt),
+  // beim Hochscrollen kommt er zurück – wie die Leiste in Safari. Am Seitenende übernimmt die Fußzeile.
+  const runter = scrollY > letztesY + 2, hoch = scrollY < letztesY - 2;
+  if (scrollY < innerHeight * 0.5 || hoch) schriftDa = true;
+  else if (runter) schriftDa = false;
+  letztesY = scrollY;
+  $(".schrift.schwebend").classList.toggle("weg", !schriftDa || fussOben <= innerHeight - 20);
   ring.style.strokeDashoffset = umfang * (1 - (max > 0 ? scrollY / max : 0));
 }
 window.addEventListener("scroll", scrollStand, { passive: true });

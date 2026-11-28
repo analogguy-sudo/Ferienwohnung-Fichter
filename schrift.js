@@ -2,9 +2,16 @@
 // Wird im <head> geladen, damit die gespeicherte Stufe ohne Flackern gilt. Der Knopf hat die Klasse „schrift“.
 (function () {
   const html = document.documentElement;
+  const FAKTOR = [1, 1.125, 1.25];
   let stufe = 1;
   try { stufe = Number(localStorage.getItem("schrift")) || 1; } catch (e) {}
-  html.dataset.schrift = stufe;
+  // Grundgröße vom Gerät (auf dem iPhone die eingestellte Textgröße), darauf die gewählte Stufe
+  const basis = parseFloat(getComputedStyle(html).fontSize) || 16;
+  function setze() {
+    html.dataset.schrift = stufe;
+    html.style.fontSize = stufe === 1 ? "" : basis * FAKTOR[stufe - 1] + "px";
+  }
+  setze();
 
   const NAMEN = {
     de: ["normal", "groß", "sehr groß"], en: ["normal", "large", "extra large"], fr: ["normale", "grande", "très grande"]
@@ -25,7 +32,7 @@
   document.addEventListener("DOMContentLoaded", () => {
     document.querySelectorAll(".schrift").forEach(b => b.addEventListener("click", () => {
       stufe = stufe % 3 + 1;
-      html.dataset.schrift = stufe;
+      setze();
       try { localStorage.setItem("schrift", stufe); } catch (e) {}
       beschrifte();
       window.dispatchEvent(new Event("resize"));

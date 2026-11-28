@@ -21,9 +21,12 @@
 }
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
-/* Schriftgröße: drei Stufen über den A+-Knopf (app.js). Alles ist in rem angegeben und wächst mit. */
-html[data-schrift="2"] { font-size: 112.5%; }
-html[data-schrift="3"] { font-size: 125%; }
+/* iPhone/iPad: die in den Einstellungen gewählte Textgröße übernehmen (wie bei Apple).
+   Nur auf iOS (dort gibt es -webkit-touch-callout); am Mac wäre die Systemschrift zu klein.
+   Alles ist in rem angegeben und wächst mit. Die Stufen von „Schrift größer“ setzt schrift.js darauf auf. */
+@supports (font: -apple-system-body) and (-webkit-touch-callout: none) {
+  html { font: -apple-system-body; }
+}
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 body { margin: 0; background: var(--paper); color: var(--ink); font: 1.2rem/1.55 var(--serif); -webkit-font-smoothing: antialiased; counter-reset: abschnitt; }
 img { display: block; max-width: 100%; }
@@ -71,7 +74,7 @@ body::after {
 .schrift:hover .wort { text-decoration: underline; text-underline-offset: 4px; }
 .schrift.schwebend { position: fixed; left: max(20px, env(safe-area-inset-left)); bottom: max(22px, env(safe-area-inset-bottom)); z-index: 90;
   height: 56px; padding: 0 1.3rem; border-radius: 999px; color: var(--ink);
-  background: rgba(250,248,244,.66); backdrop-filter: blur(20px) saturate(1.8); -webkit-backdrop-filter: blur(20px) saturate(1.8);
+  background: rgba(250,248,244,.92); backdrop-filter: blur(20px) saturate(1.8); -webkit-backdrop-filter: blur(20px) saturate(1.8);
   box-shadow: 0 0 0 1px rgba(22,21,19,.08), 0 10px 30px -6px rgba(22,21,19,.28);
   transition: opacity .35s ease, transform .45s cubic-bezier(.2,.8,.2,1), background .2s, color .2s; }
 .schrift.schwebend:hover { background: var(--ink); color: var(--paper); }
