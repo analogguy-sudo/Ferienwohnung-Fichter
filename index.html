@@ -20,7 +20,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="style.css?v=40">
+<link rel="stylesheet" href="style.css?v=42">
 <script src="schrift.js?v=3"></script><!-- nach dem Stylesheet: braucht die fertige Grundgröße -->
 </head>
 <body>
@@ -45,7 +45,7 @@
   <a class="logo" href="#start"><svg class="ic"><use href="#i-haus"/></svg><span>Ferienwohnung Fichter</span></a>
   <nav class="menu">
     <a href="#wohnungen" data-t="nav_wohnungen">Wohnungen</a>
-    <a href="#impressionen" id="nav-impressionen" data-t="nav_impressionen" hidden>Impressionen</a>
+    <a href="#impressionen" class="nav-impressionen" data-t="nav_impressionen" hidden>Impressionen</a>
     <a href="#ausfluege" data-t="nav_ausfluege">Ausflüge</a>
     <a href="#lage" data-t="nav_lage">Lage</a>
     <a href="#kontakt" data-t="nav_kontakt">Kontakt</a>
@@ -56,6 +56,23 @@
     <button type="button" data-lang="fr">FR</button>
   </div>
 </header>
+
+<!-- Feste Menüleiste: erscheint nach dem Titelbild, damit man von überall weiterkommt -->
+<div class="leiste" aria-hidden="true">
+  <a class="logo" href="#start" tabindex="-1"><svg class="ic"><use href="#i-haus"/></svg><span>Ferienwohnung Fichter</span></a>
+  <nav class="menu" aria-label="Menü">
+    <a href="#wohnungen" tabindex="-1" data-t="nav_wohnungen">Wohnungen</a>
+    <a href="#impressionen" tabindex="-1" class="nav-impressionen" data-t="nav_impressionen" hidden>Impressionen</a>
+    <a href="#ausfluege" tabindex="-1" data-t="nav_ausfluege">Ausflüge</a>
+    <a href="#lage" tabindex="-1" data-t="nav_lage">Lage</a>
+    <a href="#kontakt" tabindex="-1" data-t="nav_kontakt">Kontakt</a>
+  </nav>
+  <div class="sprachen" role="group" aria-label="Sprache / Language / Langue">
+    <button type="button" tabindex="-1" data-lang="de">DE</button>
+    <button type="button" tabindex="-1" data-lang="en">EN</button>
+    <button type="button" tabindex="-1" data-lang="fr">FR</button>
+  </div>
+</div>
 
 <main>
 <section id="start" class="hero">
@@ -207,6 +224,6 @@
 </template>
 
 <script src="daten.js?v=29"></script>
-<script src="app.js?v=40"></script>
+<script src="app.js?v=42"></script>
 </body>
 </html>

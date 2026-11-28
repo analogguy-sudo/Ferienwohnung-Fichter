@@ -27,7 +27,7 @@
 @supports (font: -apple-system-body) and (-webkit-touch-callout: none) {
   html { font: -apple-system-body; }
 }
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 body { margin: 0; background: var(--paper); color: var(--ink); font: 1.2rem/1.55 var(--serif); -webkit-font-smoothing: antialiased; counter-reset: abschnitt; }
 img { display: block; max-width: 100%; }
 a { color: inherit; }
@@ -80,6 +80,15 @@ h1, h2, h3, h4 { font-family: var(--display); font-weight: 400; text-transform: 
 .schrift .aa span { font-size: .9rem; }
 .schrift .aa span + span { font-size: 1.25rem; }
 .schrift .wort { font-size: .88rem; text-transform: uppercase; letter-spacing: .1em; }
+
+/* ---------- Feste Menüleiste (nach dem Titelbild) ---------- */
+.leiste { position: fixed; top: 0; left: 0; right: 0; z-index: 95; display: flex; align-items: center; gap: .5rem 2.2rem; padding: .7rem var(--rand);
+  background: var(--paper); color: var(--ink); border-bottom: 1px solid var(--rule); box-shadow: 0 6px 20px -12px rgba(22,21,19,.25);
+  transform: translateY(-105%); visibility: hidden; transition: transform .35s cubic-bezier(.2,.8,.2,1), visibility 0s .35s; }
+.leiste.da { transform: none; visibility: visible; transition: transform .35s cubic-bezier(.2,.8,.2,1), visibility 0s; }
+.leiste .logo { font-size: 1.45rem; }
+.leiste .logo .ic { width: 28px; height: 28px; padding: 5px; }
+.leiste .menu a:hover { color: var(--fels); }
 
 /* ---------- Titelblatt: Foto über die ganze Breite ---------- */
 .hero { position: relative; min-height: 100vh; min-height: 100svh; display: flex; align-items: flex-end; padding: 9rem var(--rand) 4.5rem; color: #fff; overflow: hidden; background: #2b2a26; }
@@ -314,6 +323,13 @@ body.einfach .bereich h2 { margin-top: 2rem; }
   .logo { font-size: 1.5rem; gap: .5rem; }
   .logo .ic { width: 28px; height: 28px; padding: 5px; }
   .schrift.schwebend { left: 14px; height: 48px; padding: 0 1rem; bottom: max(16px, env(safe-area-inset-bottom)); }
+  /* feste Leiste am Handy: Haus-Symbol links, Menü in einer Zeile zum Wischen, Sprache rechts */
+  .leiste { gap: .8rem; padding: .55rem 16px; }
+  .leiste .logo span { display: none; }
+  .leiste .menu { order: 0; width: auto; flex: 1; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; gap: 1rem; }
+  .leiste .menu::-webkit-scrollbar { display: none; }
+  .leiste .menu { -webkit-mask-image: linear-gradient(90deg, #000 82%, transparent); mask-image: linear-gradient(90deg, #000 82%, transparent); padding-right: 2rem; }
+  .leiste .menu a { white-space: nowrap; }
   .menu { order: 3; width: 100%; flex-wrap: wrap; gap: .2rem 1.1rem; }
   .menu a { font-size: .92rem; letter-spacing: .08em; }
   /* Am Handy: Foto oben frei (das Dorf bleibt sichtbar), Text darunter auf Papier */

@@ -279,7 +279,8 @@ function baueWohnung(w) {
 }
 
 function zeigeImpressionen() {
-  $("#impressionen").hidden = $("#nav-impressionen").hidden = !impressionen.length;
+  $("#impressionen").hidden = !impressionen.length;
+  document.querySelectorAll(".nav-impressionen").forEach(a => a.hidden = !impressionen.length);
   const box = $("#impressionen-fotos");
   box.textContent = "";
   const pfade = impressionen.map(b => b.pfad);
@@ -504,6 +505,59 @@ function pruefeTitelbild() {
 heroFoto.addEventListener("load", pruefeTitelbild);
 pruefeTitelbild();
 
+// ---------- Feste Menüleiste ----------
+// Erscheint, sobald das Titelbild vorbei ist. Mit Abstand zwischen Ein- und Ausblenden,
+// damit sie beim Hin- und Herwippen (iPhone) nicht flackert.
+const leiste = $(".leiste");
+let leisteDa = false;
+function pruefeLeiste() {
+  const grenze = $(".hero").offsetHeight;
+  const an = leisteDa ? scrollY > grenze - 220 : scrollY > grenze - 80;
+  if (an === leisteDa) return;
+  leisteDa = an;
+  leiste.classList.toggle("da", an);
+  leiste.setAttribute("aria-hidden", !an);
+  leiste.querySelectorAll("a, button").forEach(el => el.tabIndex = an ? 0 : -1);
+}
+window.addEventListener("scroll", pruefeLeiste, { passive: true });
+pruefeLeiste();
+
+// ---------- Weiches Gleiten zu den Bereichen ----------
+// Eigene, sanfte Bewegung statt des harten Sprungs des Browsers: langsam anfahren, gleiten, weich ankommen.
+// Dauer je nach Strecke 0,5–0,9 s. Scrollt oder tippt man dazwischen, hört sie sofort auf.
+const ruhig = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let gleitet = null;
+function gleite(ziel) {
+  ziel = Math.max(0, Math.min(ziel, document.documentElement.scrollHeight - innerHeight));
+  if (ruhig) { window.scrollTo(0, ziel); return; }
+  cancelAnimationFrame(gleitet);
+  const start = scrollY, weg = ziel - start, beginn = performance.now();
+  const dauer = Math.min(900, 500 + Math.abs(weg) * 0.08);
+  const kurve = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+  const schritt = jetzt => {
+    const x = Math.min(1, (jetzt - beginn) / dauer);
+    window.scrollTo(0, start + weg * kurve(x));
+    if (x < 1) gleitet = requestAnimationFrame(schritt);
+  };
+  gleitet = requestAnimationFrame(schritt);
+}
+["wheel", "touchstart", "keydown"].forEach(ev => addEventListener(ev, () => cancelAnimationFrame(gleitet), { passive: true }));
+document.addEventListener("click", e => {
+  const a = e.target.closest('a[href^="#"]');
+  if (!a) return;
+  const id = a.getAttribute("href");
+  const el = id === "#start" ? document.body : document.querySelector(id);
+  if (!el) return;
+  e.preventDefault();
+  // Ziel ist die Überschrift des Bereichs (nicht der leere Abstand darüber), mit etwas Luft
+  const anker = id === "#start" ? null : el.querySelector(".bereich-kopf, .wohnung-kopf") || el;
+  const oben = anker ? anker.getBoundingClientRect().top + scrollY - 24 : 0;
+  // Landet man unterhalb des Titelbilds, ist die feste Leiste da – um ihre Höhe weniger weit scrollen
+  const leisteH = oben > $(".hero").offsetHeight - 80 ? leiste.offsetHeight : 0;
+  gleite(oben - leisteH);
+  history.replaceState(null, "", id === "#start" ? location.pathname + location.search : id);
+});
+
 // ---------- Nach oben ----------
 const nachOben = $(".nach-oben");
 const ring = nachOben.querySelector("circle");
@@ -520,7 +574,7 @@ function scrollStand() {
   ring.style.strokeDashoffset = umfang * (1 - (max > 0 ? scrollY / max : 0));
 }
 window.addEventListener("scroll", scrollStand, { passive: true });
-document.querySelectorAll(".nach-oben, .hoch-link").forEach(b => b.onclick = () => window.scrollTo({ top: 0, behavior: "smooth" }));
+document.querySelectorAll(".nach-oben, .hoch-link").forEach(b => b.onclick = () => gleite(0));
 scrollStand();
 
 start();
