@@ -287,8 +287,8 @@ h1, h2, h3, h4 { font-family: var(--display); font-weight: 400; text-transform: 
 .lage-bild img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
 .lage-bild figcaption { margin-top: .5rem; font-family: var(--edge); text-transform: uppercase; letter-spacing: .14em; font-size: .9rem; color: var(--amber); }
 /* Kontakt folgt direkt auf „Lage“: oben weniger Abstand, sonst entsteht eine große leere Fläche */
-#kontakt { padding-top: clamp(1.5rem, 3vw, 2.5rem); }
-#lage { padding-bottom: clamp(3rem, 6vw, 5rem); }
+#kontakt { padding-top: clamp(1.5rem, 3vw, 2.5rem); padding-bottom: clamp(2.5rem, 5vw, 4rem); }
+#lage { padding-bottom: clamp(1.75rem, 3vw, 2.5rem); }
 .kontakt-karte { display: grid; grid-template-columns: 1.2fr 1fr; gap: clamp(2rem, 5vw, 4rem); align-items: center; padding: clamp(2rem, 5vw, 4rem); color: #fff;
   /* Echter Buntsandstein (eigenes Foto, Wegelnburg) unter einem warmen, abdunkelnden Rot – Schrift bleibt gut lesbar */
   background: linear-gradient(100deg, var(--stein-unten) 0%, var(--stein-oben) 100%), url(bilder/sandstein.jpg) center / cover, var(--karte-rot); }
