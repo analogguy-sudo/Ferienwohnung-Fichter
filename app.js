@@ -2,7 +2,7 @@
 
 const TEXTE = {
   de: {
-    nav_start: "Startseite", menue: "Menü", schliessen: "Schließen",
+    nav_start: "Startseite", tab_gegend: "Gegend",
     nav_wohnungen: "Wohnungen", nav_impressionen: "Impressionen", nav_ausfluege: "Ausflüge", nav_lage: "Lage", nav_kontakt: "Kontakt",
     kicker_impressionen: "Die Gegend", titel_impressionen: "Felsen, Wald & Burgen",
     kicker_ausfluege: "In der Nähe", titel_ausfluege: "Ausflugsziele", auf_karte: "Auf der Karte", zur_route: "Route & Beschreibung",
@@ -35,7 +35,7 @@ const TEXTE = {
     impressum: "Impressum & Datenschutz"
   },
   en: {
-    nav_start: "Home", menue: "Menu", schliessen: "Close",
+    nav_start: "Home", tab_gegend: "Area",
     nav_wohnungen: "Apartments", nav_impressionen: "Impressions", nav_ausfluege: "Day trips", nav_lage: "Location", nav_kontakt: "Contact",
     kicker_impressionen: "The area", titel_impressionen: "Rocks, forest & castles",
     kicker_ausfluege: "Nearby", titel_ausfluege: "Places to visit", auf_karte: "View on map", zur_route: "Route & description",
@@ -68,7 +68,7 @@ const TEXTE = {
     impressum: "Legal notice & privacy"
   },
   fr: {
-    nav_start: "Accueil", menue: "Menu", schliessen: "Fermer",
+    nav_start: "Accueil", tab_gegend: "Région",
     nav_wohnungen: "Appartements", nav_impressionen: "Impressions", nav_ausfluege: "Excursions", nav_lage: "Situation", nav_kontakt: "Contact",
     kicker_impressionen: "La région", titel_impressionen: "Rochers, forêts & châteaux",
     kicker_ausfluege: "À proximité", titel_ausfluege: "Idées d'excursions", auf_karte: "Voir sur la carte", zur_route: "Itinéraire & description",
@@ -535,10 +535,25 @@ function pruefeLeiste() {
   const an = leisteDa ? scrollY > grenze - 220 : scrollY > grenze - 80;
   if (an === leisteDa) return;
   leisteDa = an;
-  leiste.classList.toggle("da", an);
+  [leiste, tabbar].forEach(el => {
+    el.classList.toggle("da", an);
+    el.querySelectorAll("a, button").forEach(x => x.tabIndex = an ? 0 : -1);
+  });
   leiste.setAttribute("aria-hidden", !an);
-  leiste.querySelectorAll("a, button").forEach(el => el.tabIndex = an ? 0 : -1);
 }
+// Untere Leiste: den Bereich hervorheben, in dem man gerade ist
+const tabbar = $(".tabbar");
+let tabTick = false;
+function markiereBereich() {
+  tabTick = false;
+  let aktiv = null;
+  tabbar.querySelectorAll("a").forEach(a => {
+    const ziel = document.querySelector(a.getAttribute("href"));
+    if (ziel && !a.hidden && ziel.getBoundingClientRect().top < innerHeight * 0.4) aktiv = a;
+  });
+  tabbar.querySelectorAll("a").forEach(a => a === aktiv ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"));
+}
+addEventListener("scroll", () => { if (!tabTick) { tabTick = true; requestAnimationFrame(markiereBereich); } }, { passive: true });
 window.addEventListener("scroll", pruefeLeiste, { passive: true });
 pruefeLeiste();
 
@@ -547,25 +562,6 @@ pruefeLeiste();
 if ("scrollRestoration" in history) history.scrollRestoration = "manual";
 if (location.hash) history.replaceState(null, "", location.pathname + location.search);
 window.scrollTo(0, 0);
-
-// ---------- Menü am Handy (ganze Fläche) ----------
-const menue = $("#menue"), menueKnopf = $(".menue-knopf");
-function menueAuf() {
-  menue.hidden = false;
-  menueKnopf.setAttribute("aria-expanded", "true");
-  document.documentElement.classList.add("menue-offen");
-  menue.querySelector(".menue-liste a").focus();
-}
-function menueZu() {
-  if (menue.hidden) return;
-  menue.hidden = true;
-  menueKnopf.setAttribute("aria-expanded", "false");
-  document.documentElement.classList.remove("menue-offen");
-}
-menueKnopf.onclick = menueAuf;
-$(".menue-zu").onclick = () => { menueZu(); menueKnopf.focus(); };
-menue.querySelectorAll(".menue-liste a").forEach(a => a.addEventListener("click", menueZu));
-addEventListener("keydown", e => { if (e.key === "Escape") menueZu(); });
 
 // ---------- Weiches Gleiten zu den Bereichen ----------
 // Eigene, sanfte Bewegung statt des harten Sprungs des Browsers: langsam anfahren, gleiten, weich ankommen.
