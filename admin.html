@@ -46,6 +46,13 @@ button:disabled{opacity:.5;cursor:wait}
 .impression button{width:auto;margin:0;padding:6px 12px;font-size:.9rem}
 .impression button.weg{background:#a33b2b}
 .stimme{flex-direction:column;align-items:stretch}
+.titel-vorschau{display:flex;gap:12px;align-items:flex-end;margin-top:10px}
+.titel-vorschau figure{margin:0;flex:1}
+.titel-vorschau figure.handy{flex:0 0 90px}
+.titel-vorschau img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:6px;background:#eee;display:block}
+.titel-vorschau .handy img{aspect-ratio:9/17}
+.titel-vorschau figcaption{font-size:.8rem;color:#5f6d66;margin-top:4px}
+input[type=range]{padding:0}
 .stimme em{font-style:italic}
 .stimme div{display:flex;gap:6px;justify-content:flex-end}
 </style>
@@ -133,8 +140,14 @@ button:disabled{opacity:.5;cursor:wait}
     <p class="note">Hier pflegst du Dinge für die ganze Seite, nicht für eine bestimmte Wohnung. Beide Bereiche erscheinen auf der Startseite, sobald mindestens ein Foto bzw. eine Gästestimme eingetragen ist.</p>
     <h2>Titelbild</h2>
     <p class="note">Das große Foto ganz oben auf der Startseite. Am besten ein Querformat, das Wichtige eher in der Mitte. Es wird auf höchstens 2400 Pixel verkleinert.</p>
-    <img id="titelVorschau" alt="" style="width:100%;max-height:260px;object-fit:cover;border-radius:6px;background:#eee;display:block;margin-top:10px">
+    <div class="titel-vorschau">
+      <figure><img id="titelVorschau" alt=""><figcaption>Computer</figcaption></figure>
+      <figure class="handy"><img id="titelVorschauHandy" alt=""><figcaption>Handy</figcaption></figure>
+    </div>
     <p class="note" id="titelStand"></p>
+    <label for="titelY">Ausschnitt: Regler nach rechts zeigt mehr vom unteren Bildteil</label>
+    <input id="titelY" type="range" min="0" max="100" step="1" value="40">
+    <button id="titelYSpeichern" type="button">Ausschnitt speichern</button>
     <label for="neuesTitelbild">Neues Titelbild wählen</label>
     <input id="neuesTitelbild" type="file" accept="image/*">
     <button id="titelZurueck" type="button" class="alt">Standardbild wiederherstellen</button>
@@ -362,7 +375,25 @@ function zeigeFotos(){
 // ---------- Titelbild ----------
 // Liegt immer unter demselben Namen im Foto-Ordner. Fehlt es, zeigt die Startseite bilder/titelbild.jpg.
 const TITEL="seite/titelbild.jpg";
+const TITEL_AUSSCHNITT="seite/titelbild.json";
+function setzeAusschnitt(y){["titelVorschau","titelVorschauHandy"].forEach(id=>$(id).style.objectPosition="50% "+y+"%")}
+$("titelY").oninput=()=>setzeAusschnitt($("titelY").value);
+$("titelYSpeichern").onclick=async()=>{
+  msg("Ausschnitt wird gespeichert …");
+  const datei=new Blob([JSON.stringify({y:Number($("titelY").value)})],{type:"application/json"});
+  await db.storage.from("fewo").remove([TITEL_AUSSCHNITT]);
+  const up=await db.storage.from("fewo").upload(TITEL_AUSSCHNITT,datei,{contentType:"application/json",cacheControl:"60"});
+  msg(up.error?"Fehler: "+up.error.message:"Ausschnitt gespeichert. Auf der Startseite nach dem Neuladen zu sehen (spätestens nach einer Minute).");
+};
+async function ladeAusschnitt(){
+  let y=40;
+  try{const r=await fetch(FOTO_URL+TITEL_AUSSCHNITT+"?t="+Date.now());if(r.ok)y=(await r.json()).y??40}catch(_){}
+  $("titelY").value=y;setzeAusschnitt(y);
+}
 function zeigeTitelbild(){
+  ladeAusschnitt();
+  $("titelVorschauHandy").src=FOTO_URL+TITEL+"?t="+Date.now();
+  $("titelVorschauHandy").onerror=e=>{e.target.onerror=null;e.target.src="bilder/titelbild.jpg"};
   const im=$("titelVorschau");
   im.onerror=()=>{im.onerror=null;im.src="bilder/titelbild.jpg";$("titelStand").textContent="Zurzeit: Standardbild (Blick ins Tal im Herbst).";$("titelZurueck").hidden=true};
   im.onload=()=>{if(!im.src.endsWith("bilder/titelbild.jpg")){$("titelStand").textContent="Zurzeit: dein hochgeladenes Bild.";$("titelZurueck").hidden=false}};

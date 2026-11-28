@@ -482,6 +482,11 @@ function pruefeTitelbild() {
 }
 heroFoto.addEventListener("load", pruefeTitelbild);
 pruefeTitelbild();
+// Bildausschnitt (oben/unten), im Admin per Regler eingestellt.
+fetch(FOTO_URL + "seite/titelbild.json", { cache: "no-cache" })
+  .then(r => r.ok ? r.json() : null)
+  .then(a => { if (a && typeof a.y === "number") heroFoto.style.objectPosition = "50% " + a.y + "%"; })
+  .catch(() => {});
 
 // ---------- Nach oben ----------
 const nachOben = $(".nach-oben");
