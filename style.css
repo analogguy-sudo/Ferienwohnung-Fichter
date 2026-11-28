@@ -15,6 +15,8 @@
   --vorbei: #bdb6aa;
   --knopf-hell: rgba(250,248,244,.96);   /* heller schwebender Knopf (Nach oben) */
   --karte-rot: #8A3B27;                  /* Kontaktkarte: tiefes Buntsandstein-Rot */
+  --stein-oben: rgba(130,48,28,.42);     /* Farbschleier über dem Sandstein-Foto: rechts zarter (mehr Stein), */
+  --stein-unten: rgba(84,30,17,.8);      /* links dunkler, wo der Text steht */
 
   --display: "League Gothic", "Arial Narrow", Impact, sans-serif;
   --serif: "Crimson Pro", Georgia, "Times New Roman", serif;
@@ -39,6 +41,8 @@
     --vorbei: #5C5750;
     --knopf-hell: rgba(33,31,28,.96);
     --karte-rot: #6E2F1F;
+    --stein-oben: rgba(80,28,16,.55);
+    --stein-unten: rgba(50,18,10,.86);
     color-scheme: dark;
   }
 }
@@ -57,6 +61,8 @@
   --vorbei: #5C5750;
   --knopf-hell: rgba(33,31,28,.96);
   --karte-rot: #6E2F1F;
+  --stein-oben: rgba(80,28,16,.55);
+  --stein-unten: rgba(50,18,10,.86);
   color-scheme: dark;
 }
 *, *::before, *::after { box-sizing: border-box; }
@@ -296,7 +302,9 @@ h1, h2, h3, h4 { font-family: var(--display); font-weight: 400; text-transform: 
 .lage-bild { margin: 0; }
 .lage-bild img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
 .lage-bild figcaption { margin-top: .5rem; font-family: var(--edge); text-transform: uppercase; letter-spacing: .14em; font-size: .9rem; color: var(--amber); }
-.kontakt-karte { display: grid; grid-template-columns: 1.2fr 1fr; gap: clamp(2rem, 5vw, 4rem); align-items: center; padding: clamp(2rem, 5vw, 4rem); background: var(--karte-rot); color: #fff; }
+.kontakt-karte { display: grid; grid-template-columns: 1.2fr 1fr; gap: clamp(2rem, 5vw, 4rem); align-items: center; padding: clamp(2rem, 5vw, 4rem); color: #fff;
+  /* Echter Buntsandstein (eigenes Foto, Wegelnburg) unter einem warmen, abdunkelnden Rot – Schrift bleibt gut lesbar */
+  background: linear-gradient(100deg, var(--stein-unten) 0%, var(--stein-oben) 100%), url(bilder/sandstein.jpg) center / cover, var(--karte-rot); }
 .kontakt-karte .kicker { color: #F2CDBE; }
 .kontakt-karte .kicker::before { color: #fff; }
 .kontakt-karte h2 { color: #fff; }
