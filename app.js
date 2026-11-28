@@ -505,9 +505,10 @@ function pruefeTitelbild() {
 heroFoto.addEventListener("load", pruefeTitelbild);
 pruefeTitelbild();
 
-// ---------- Fließende Übergänge ----------
-// Elemente gleiten beim Scrollen sanft ins Bild (wie bei Apple). Ohne JavaScript oder bei
-// „Bewegung reduzieren“ ist alles sofort sichtbar.
+// ---------- Sanftes Einblenden ----------
+// Inhalte blenden beim normalen Scrollen weich ein (nur Deckkraft, keine Bewegung – das bleibt in Safari ruhig).
+// Springt man über das Menü zu einem Bereich, ist dieser sofort vollständig da.
+// Ohne JavaScript oder bei „Bewegung reduzieren“ ist alles sofort sichtbar.
 const ruhig = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const EINBLENDEN = ".bereich-kopf, .sprung, .wohnung-kopf, .fotos, .beschreibung, .buchung, .kalender-box, .impressionen figure, .ausfluege li, .stimmen blockquote, .lage-bild, .kontakt-karte, .fakten li";
 const sichtbarBeobachter = "IntersectionObserver" in window && !ruhig ? new IntersectionObserver(eintraege => {
@@ -516,35 +517,32 @@ const sichtbarBeobachter = "IntersectionObserver" in window && !ruhig ? new Inte
     e.target.classList.add("da");
     sichtbarBeobachter.unobserve(e.target);
   });
-}, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 }) : null;
+}, { rootMargin: "0px 0px -5% 0px", threshold: 0.05 }) : null;
 if (sichtbarBeobachter) document.documentElement.classList.add("gleiten");
 function beobachte() {
   if (!sichtbarBeobachter) return;
   document.querySelectorAll(EINBLENDEN).forEach(el => {
     if (el.classList.contains("da") || el.dataset.beobachtet) return;
     el.dataset.beobachtet = "1";
-    // Geschwister nacheinander einblenden (leicht versetzt)
-    const i = [...el.parentElement.children].indexOf(el);
-    el.style.transitionDelay = (i % 3) * 70 + "ms";
     sichtbarBeobachter.observe(el);
   });
 }
-
-// Titelfoto: beim Scrollen leichte Tiefenwirkung, der Text gleitet weich aus (nur am größeren Bildschirm).
-const breit = matchMedia("(min-width: 761px)");
-const heroInhalt = $(".hero-inhalt");
-let heroTick = false;
-function heroScroll() {
-  heroTick = false;
-  if (ruhig || !breit.matches) { heroFoto.style.transform = heroInhalt.style.transform = heroInhalt.style.opacity = ""; return; }
-  const h = $(".hero").offsetHeight, y = Math.min(scrollY, h);
-  heroFoto.style.transform = "translate3d(0," + (y * 0.3) + "px,0) scale(" + (1.04 + y / h * 0.06) + ")";
-  heroInhalt.style.transform = "translate3d(0," + (y * -0.12) + "px,0)";
-  heroInhalt.style.opacity = Math.max(0, 1 - y / (h * 0.6));
+// Sprung über einen Link (#lage, #ausfluege …): Ziel und alles darüber sofort zeigen, ohne Einblenden.
+function sofortZeigen(ziel) {
+  if (!ziel) return;
+  const unten = ziel.getBoundingClientRect().top + scrollY + innerHeight * 1.5;
+  document.querySelectorAll("[data-beobachtet]:not(.da)").forEach(el => {
+    if (el.getBoundingClientRect().top + scrollY < unten) {
+      el.classList.add("da", "sofort");
+      sichtbarBeobachter?.unobserve(el);
+    }
+  });
 }
-window.addEventListener("scroll", () => { if (!heroTick) { heroTick = true; requestAnimationFrame(heroScroll); } }, { passive: true });
-breit.addEventListener?.("change", heroScroll);
-heroScroll();
+document.addEventListener("click", e => {
+  const a = e.target.closest('a[href^="#"]');
+  if (a && a.getAttribute("href").length > 1) sofortZeigen(document.querySelector(a.getAttribute("href")));
+});
+if (location.hash) addEventListener("load", () => sofortZeigen(document.querySelector(location.hash)));
 
 // ---------- Nach oben ----------
 const nachOben = $(".nach-oben");

@@ -262,14 +262,18 @@ body::after {
 .fuss a { color: var(--ink-soft); }
 
 /* ---------- Fließende Übergänge ---------- */
-/* Nur aktiv, wenn das Skript läuft (Klasse „gleiten“ am <html>); siehe app.js */
+/* Nur aktiv, wenn das Skript läuft (Klasse „gleiten“ am <html>); siehe app.js.
+   Bewusst nur Deckkraft: Bewegungen beim Scrollen wirken in Safari unruhig. */
 .gleiten :is(.bereich-kopf, .sprung, .wohnung-kopf, .fotos, .beschreibung, .buchung, .kalender-box, .impressionen figure, .ausfluege li, .stimmen blockquote, .lage-bild, .kontakt-karte, .fakten li) {
-  opacity: 0; transform: translate3d(0, 28px, 0);
-  transition: opacity .6s cubic-bezier(.2,.7,.2,1), transform .75s cubic-bezier(.2,.7,.2,1);
+  opacity: 0; transition: opacity .5s ease-out;
 }
-.gleiten :is(.bereich-kopf, .sprung, .wohnung-kopf, .fotos, .beschreibung, .buchung, .kalender-box, .impressionen figure, .ausfluege li, .stimmen blockquote, .lage-bild, .kontakt-karte, .fakten li).da { opacity: 1; transform: none; }
-.hero-foto { will-change: transform; transform: scale(1.04); }
-.hero-inhalt { will-change: transform, opacity; }
+.gleiten :is(.bereich-kopf, .sprung, .wohnung-kopf, .fotos, .beschreibung, .buchung, .kalender-box, .impressionen figure, .ausfluege li, .stimmen blockquote, .lage-bild, .kontakt-karte, .fakten li).da { opacity: 1; }
+.gleiten .sofort { transition: none !important; }
+
+/* Nach einem Sprung über das Menü steht die Überschrift oben, nicht der leere Abstand darüber */
+.bereich { scroll-margin-top: calc(1.5rem - clamp(3.5rem, 8vw, 6.5rem)); }
+.wohnung { scroll-margin-top: calc(1.5rem - clamp(2.5rem, 6vw, 4rem)); }
+.kalender-box { scroll-margin-top: 1.5rem; }
 
 /* ---------- Nach oben (schwebend, heller Knopf mit Schatten) ---------- */
 .nach-oben { position: fixed; right: max(20px, env(safe-area-inset-right)); bottom: max(22px, env(safe-area-inset-bottom)); z-index: 90;
