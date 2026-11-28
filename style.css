@@ -238,6 +238,16 @@ body::after {
 .fuss .logo .ic { width: 26px; height: 26px; padding: 4px; }
 .fuss a { color: var(--ink-soft); }
 
+/* ---------- Fließende Übergänge ---------- */
+/* Nur aktiv, wenn das Skript läuft (Klasse „gleiten“ am <html>); siehe app.js */
+.gleiten :is(.bereich-kopf, .sprung, .wohnung-kopf, .fotos, .beschreibung, .buchung, .kalender-box, .impressionen figure, .ausfluege li, .stimmen blockquote, .lage-bild, .kontakt-karte, .fakten li) {
+  opacity: 0; transform: translate3d(0, 28px, 0);
+  transition: opacity .9s cubic-bezier(.2,.7,.2,1), transform 1.1s cubic-bezier(.2,.7,.2,1);
+}
+.gleiten :is(.bereich-kopf, .sprung, .wohnung-kopf, .fotos, .beschreibung, .buchung, .kalender-box, .impressionen figure, .ausfluege li, .stimmen blockquote, .lage-bild, .kontakt-karte, .fakten li).da { opacity: 1; transform: none; }
+.hero-foto { will-change: transform; transform: scale(1.04); }
+.hero-inhalt { will-change: transform, opacity; }
+
 /* ---------- Nach oben (schwebend, mattes Glas wie bei Apple) ---------- */
 .nach-oben { position: fixed; right: max(20px, env(safe-area-inset-right)); bottom: max(22px, env(safe-area-inset-bottom)); z-index: 90;
   display: grid; place-items: center; width: 56px; height: 56px; padding: 0; border: 0; border-radius: 50%; cursor: pointer;

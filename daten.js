@@ -56,7 +56,7 @@ const STANDARD_WOHNUNGEN = [
 // ort: kurze Ortsangabe; text: ein bis zwei Sätze. Bewusst ohne Fahrzeiten, die nicht belegt sind.
 // suche: Suchbegriff für Google Maps; route: offizielle Seite der Tourist-Info (nur verlinkt, nichts eingebettet).
 const AUSFLUEGE = [
-  { name: "Wegelnburg", suche: "Wegelnburg, Schönau (Pfalz)", route: "https://www.dahner-felsenland.net/vg_dahner_felsenland/Tourismus/Wandern/Premiumwanderwege/Deutsch-franz%C3%B6sischer%20Burgenweg%2032,8%20km/",
+  { name: "Wegelnburg", suche: "Wegelnburg, Schönau (Pfalz)",
     ort: { de: "Zu Fuß ab Schönau, ca. 45–60 Minuten", en: "On foot from Schönau, approx. 45–60 minutes", fr: "À pied depuis Schönau, env. 45 à 60 minutes" },
     text: { de: "Mit 572 Metern die höchstgelegene Burgruine der Pfalz: eine Wasgauburg aus dem 13. Jahrhundert auf einem freistehenden Felsen.",
             en: "At 572 metres the highest castle ruin in the Palatinate: a 13th-century Wasgau castle on a free-standing rock.",
