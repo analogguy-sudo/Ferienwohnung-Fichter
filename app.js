@@ -588,9 +588,9 @@ function gleite(ziel) {
   if (ruhig) { window.scrollTo(0, ziel); return; }
   cancelAnimationFrame(gleitet);
   const start = scrollY, weg = ziel - start, beginn = performance.now();
-  const dauer = Math.min(1000, 600 + Math.abs(weg) * 0.08);
-  // Erst langsam lösen, dann zügig gleiten, am Ende weich ankommen (Zeit verzerrt: Anfang gedehnt)
-  const kurve = t => { const x = Math.pow(t, 1.4); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+  const dauer = Math.min(1700, 1100 + Math.abs(weg) * 0.1);
+  // Spürbar langsam lösen, zügig gleiten, lange weich ausrollen (Quart-Kurve)
+  const kurve = x => x < .5 ? 8 * x * x * x * x : 1 - Math.pow(-2 * x + 2, 4) / 2;
   const schritt = jetzt => {
     const x = Math.min(1, (jetzt - beginn) / dauer);
     window.scrollTo(0, start + weg * kurve(x));
