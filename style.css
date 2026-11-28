@@ -150,10 +150,10 @@ h1, h2, h3, h4 { font-family: var(--display); font-weight: 400; text-transform: 
 .knopf:hover { background: var(--fels); border-color: var(--fels); color: #fff; }
 .knopf.rand { background: none; color: var(--ink); }
 .knopf.rand:hover { background: var(--ink); border-color: var(--ink); color: var(--paper); }
-.knopf.hell { background: #fff; border-color: #fff; color: var(--ink); }
+.knopf.hell { background: #fff; border-color: #fff; color: #161513; }   /* fest dunkel: bleibt auch in der dunklen Ansicht lesbar */
 .knopf.hell:hover { background: var(--fels); border-color: var(--fels); color: #fff; }
 .knopf.glas { background: rgba(10,10,9,.28); border-color: rgba(255,255,255,.7); color: #fff; }
-.knopf.glas:hover { background: #fff; color: var(--ink); }
+.knopf.glas:hover { background: #fff; color: #161513; }
 .knopf.buchen { background: var(--fels); border-color: var(--fels); color: #fff; }
 .knopf.buchen:hover { background: var(--fels-2); border-color: var(--fels-2); }
 
