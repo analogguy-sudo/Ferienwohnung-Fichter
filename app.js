@@ -548,7 +548,9 @@ function markiereBereich() {
     const ziel = document.querySelector(a.getAttribute("href"));
     if (ziel && !a.hidden && ziel.getBoundingClientRect().top < innerHeight * 0.4) aktiv = a;
   });
-  tabbar.querySelectorAll("a").forEach(a => a === aktiv ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"));
+  // Nur ändern, was sich wirklich ändert (sonst rechnet der Browser bei jedem Bild neu → Ruckeln)
+  const markiere = (a, an) => { if (a.hasAttribute("aria-current") !== an) an ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"); };
+  tabbar.querySelectorAll("a").forEach(a => markiere(a, a === aktiv));
   // Wohnungs-Umschalter: die Wohnung markieren, die man gerade sieht
   const umschalter = [...document.querySelectorAll("#wohnung-sprung a")];
   let wohnungAktiv = umschalter[0];
@@ -556,14 +558,16 @@ function markiereBereich() {
     const w = document.querySelector(a.getAttribute("href"));
     if (w && w.getBoundingClientRect().top < innerHeight * 0.45) wohnungAktiv = a;
   });
-  umschalter.forEach(a => a === wohnungAktiv ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"));
+  umschalter.forEach(a => markiere(a, a === wohnungAktiv));
 }
 // Höhen der festen Leisten als CSS-Werte: oben (Computer) und unten (Handy), damit nichts verdeckt wird
 function leistenHoehen() {
   const html = document.documentElement;
-  html.style.setProperty("--leiste-h", (getComputedStyle(leiste).display === "none" ? 0 : leiste.offsetHeight) + "px");
-  html.style.setProperty("--tabbar-h", (getComputedStyle(tabbar).display === "none" ? 0 : tabbar.offsetHeight) + "px");
-  html.style.setProperty("--fuss-h", $(".fuss").offsetHeight + "px");
+  // Nur setzen, wenn sich ein Wert geändert hat: Safari meldet beim Scrollen (Adressleiste fährt ein) ständig „resize“
+  const setze = (name, wert) => { if (html.style.getPropertyValue(name) !== wert) html.style.setProperty(name, wert); };
+  setze("--leiste-h", (getComputedStyle(leiste).display === "none" ? 0 : leiste.offsetHeight) + "px");
+  setze("--tabbar-h", (getComputedStyle(tabbar).display === "none" ? 0 : tabbar.offsetHeight) + "px");
+  setze("--fuss-h", $(".fuss").offsetHeight + "px");
 }
 addEventListener("resize", leistenHoehen);
 addEventListener("load", leistenHoehen);   // nach dem Laden der Schriften stimmt die Höhe genau
@@ -587,6 +591,8 @@ function gleite(ziel) {
   ziel = Math.max(0, Math.min(ziel, document.documentElement.scrollHeight - innerHeight));
   if (ruhig) { window.scrollTo(0, ziel); return; }
   cancelAnimationFrame(gleitet);
+  // Fotos unterwegs vorher laden, damit nichts mitten im Gleiten nachgeladen werden muss
+  document.querySelectorAll('img[loading="lazy"]').forEach(i => { i.loading = "eager"; i.decoding = "async"; });
   const start = scrollY, weg = ziel - start, beginn = performance.now();
   // Feder wie bei Apple (kritisch gedämpft, ohne Nachwippen): sofort sanft los, kräftig, lange weich ausrollen.
   // Antwortzeit wächst etwas mit der Strecke (0,6–0,8 s), fertig nach gut einer Sekunde.
@@ -631,7 +637,14 @@ function scrollStand() {
   nachOben.classList.toggle("sichtbar", scrollY > innerHeight * 0.6 && fussOben > innerHeight - 20);
   ring.style.strokeDashoffset = umfang * (1 - (max > 0 ? scrollY / max : 0));
 }
-window.addEventListener("scroll", scrollStand, { passive: true });
+// höchstens einmal pro Bild rechnen; am Handy ist der Knopf ausgeblendet, dann gar nicht
+let standTick = false;
+const handy = matchMedia("(max-width: 760px)");
+window.addEventListener("scroll", () => {
+  if (standTick || handy.matches) return;
+  standTick = true;
+  requestAnimationFrame(() => { standTick = false; scrollStand(); });
+}, { passive: true });
 document.querySelectorAll(".nach-oben, .hoch-link").forEach(b => b.onclick = () => gleite(0));
 scrollStand();
 
