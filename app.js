@@ -563,6 +563,7 @@ function leistenHoehen() {
   const html = document.documentElement;
   html.style.setProperty("--leiste-h", (getComputedStyle(leiste).display === "none" ? 0 : leiste.offsetHeight) + "px");
   html.style.setProperty("--tabbar-h", (getComputedStyle(tabbar).display === "none" ? 0 : tabbar.offsetHeight) + "px");
+  html.style.setProperty("--fuss-h", $(".fuss").offsetHeight + "px");
 }
 addEventListener("resize", leistenHoehen);
 addEventListener("load", leistenHoehen);   // nach dem Laden der Schriften stimmt die Höhe genau
@@ -605,7 +606,7 @@ document.addEventListener("click", e => {
   if (!el) return;
   e.preventDefault();
   // Ziel ist die Überschrift des Bereichs (nicht der leere Abstand darüber), mit etwas Luft
-  const anker = id === "#start" ? null : el.querySelector(".bereich-kopf, .wohnung-kopf") || el;
+  const anker = id === "#start" ? null : el.querySelector(".bereich-kopf, .wohnung-kopf, .kontakt-karte") || el;
   const oben = anker ? anker.getBoundingClientRect().top + scrollY - 24 : 0;
   // Landet man unterhalb des Titelbilds, ist die feste Leiste da – um ihre Höhe weniger weit scrollen
   const leisteH = oben > $(".hero").offsetHeight - 80 ? leiste.offsetHeight : 0;

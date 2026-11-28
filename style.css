@@ -285,6 +285,8 @@ h1, h2, h3, h4 { font-family: var(--display); font-weight: 400; text-transform: 
 .karten { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: .6rem; }
 /* Kontakt folgt direkt auf „Lage“: oben weniger Abstand, sonst entsteht eine große leere Fläche */
 #kontakt { padding-top: clamp(1.5rem, 3vw, 2.5rem); padding-bottom: clamp(2.5rem, 5vw, 4rem); }
+/* Kontakt ist mindestens einen Bildschirm hoch: tippt man auf „Kontakt“, sieht man nur den Kontakt (nicht noch „Lage“ darüber) */
+#kontakt { min-height: calc(100vh - var(--leiste-h, 0px) - var(--tabbar-h, 0px) - var(--fuss-h, 0px)); min-height: calc(100svh - var(--leiste-h, 0px) - var(--tabbar-h, 0px) - var(--fuss-h, 0px)); }
 #lage { padding-bottom: clamp(1.75rem, 3vw, 2.5rem); }
 .kontakt-karte { display: grid; grid-template-columns: 1.2fr 1fr; gap: clamp(2rem, 5vw, 4rem); align-items: center; padding: clamp(2rem, 5vw, 4rem); color: #fff;
   /* Echter Buntsandstein (eigenes Foto, Wegelnburg) unter einem warmen, abdunkelnden Rot – Schrift bleibt gut lesbar */
