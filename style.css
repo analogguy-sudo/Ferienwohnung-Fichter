@@ -173,13 +173,15 @@ h1, h2, h3, h4 { font-family: var(--display); font-weight: 400; text-transform: 
 .bereich h2 { font-size: clamp(2.6rem, 5.5vw, 4.4rem); line-height: .95; margin-bottom: 1rem; }
 
 /* ---------- Sprungmarken zu den Wohnungen ---------- */
-.sprung { display: flex; flex-wrap: wrap; gap: 0; margin: -1rem 0 1rem; border-top: 1px solid var(--rule); }
-.sprung a { flex: 1 1 260px; display: flex; align-items: baseline; gap: .8rem; padding: 1.1rem 0; border-bottom: 1px solid var(--rule); color: var(--ink); text-decoration: none; font-family: var(--display); font-size: 1.9rem; letter-spacing: .03em; text-transform: uppercase; }
-.sprung a + a { padding-left: 1.5rem; border-left: 1px solid var(--rule); }
-.sprung a span { font-family: var(--edge); font-size: .95rem; letter-spacing: .14em; color: var(--fels); }
-.sprung a .ic { margin-left: auto; align-self: center; width: 22px; height: 22px; transition: transform .3s cubic-bezier(.2,.8,.2,1); }
+/* Umschalter zwischen den Wohnungen (wie ein Segment-Schalter auf dem iPhone); bleibt oben stehen */
+.sprung { position: sticky; top: calc(var(--leiste-h, 0px) + .6rem); z-index: 40; display: flex; margin: -.5rem 0 1.5rem; padding: 4px;
+  border: 1px solid var(--rule); background: var(--paper); box-shadow: 0 8px 20px -14px rgba(22,21,19,.35); }
+.sprung a { flex: 1 1 0; min-width: 0; display: flex; align-items: center; justify-content: center; gap: .6rem; padding: .65rem .5rem; color: var(--ink); text-decoration: none;
+  font-family: var(--display); font-size: 1.45rem; letter-spacing: .03em; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: background .2s, color .2s; }
+.sprung a span { font-family: var(--edge); font-size: .9rem; letter-spacing: .14em; color: var(--fels); }
 .sprung a:hover { color: var(--fels); }
-.sprung a:hover .ic { transform: translateX(4px); }
+.sprung a[aria-current] { background: var(--ink); color: var(--paper); }
+.sprung a[aria-current] span { color: var(--paper); opacity: .7; }
 
 /* ---------- Übersicht: zwei Wohnungen nebeneinander ---------- */
 .uebersicht { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2.5rem; margin-bottom: clamp(3.5rem, 8vw, 6rem); }
@@ -357,6 +359,12 @@ body.einfach .top::after { border-color: var(--rule); }
 body.einfach .bereich h2 { margin-top: 2rem; }
 
 /* ---------- Kleine Bildschirme ---------- */
+/* Tablets (iPad hoch/quer) und kleine Laptops: feste Leiste oben kompakter, damit alles hineinpasst */
+@media (max-width: 1100px) {
+  .leiste { gap: .5rem 1.4rem; }
+  .leiste .logo span, .leiste .schrift .wort { display: none; }
+  .leiste .menu { gap: 1.2rem; }
+}
 @media (max-width: 1000px) {
   .kalender { grid-template-columns: repeat(2, 1fr); }
   .ausfluege { grid-template-columns: repeat(2, 1fr); }
@@ -400,7 +408,11 @@ body.einfach .bereich h2 { margin-top: 2rem; }
   .tabbar .ic { width: 1.45rem; height: 1.45rem; }
   .tabbar a[aria-current] { color: var(--fels); }
   /* Platz für die Leiste: Nach-oben-Knopf darüber, Seitenende nicht verdeckt */
-  body { padding-bottom: calc(4.4rem + env(safe-area-inset-bottom)); }
+  /* Platz für die untere Leiste: ihre echte Höhe (misst app.js) plus etwas Luft */
+  body { padding-bottom: calc(var(--tabbar-h, 5rem) + 1rem); }
+  /* Fußzeile am Handy: „Nach oben“ entfällt (dafür gibt es „Start“), „Schrift größer“ eigene Zeile */
+  .fuss .hoch-link { display: none; }
+  .fuss .schrift { margin-left: 0; width: 100%; padding: .4rem 0; }
   .leiste { gap: .8rem; padding: .55rem 16px; }
   .leiste .logo span { display: none; }
 
@@ -420,8 +432,8 @@ body.einfach .bereich h2 { margin-top: 2rem; }
   .hero .knopf.hell { background: var(--ink); border-color: var(--ink); color: var(--paper); }
   .hero .knopf.glas { background: none; border-color: var(--ink); color: var(--ink); }
   .bildzeile { top: calc(62svh - 1.6rem); bottom: auto; right: 16px; font-size: .72rem; }
-  .sprung a { font-size: 1.5rem; }
-  .sprung a + a { padding-left: 0; border-left: 0; }
+  .sprung { top: calc(env(safe-area-inset-top) + .5rem); }
+  .sprung a { font-size: 1.25rem; padding: .6rem .3rem; }
   .impressionen { grid-template-columns: 1fr 1fr; grid-auto-rows: 150px; gap: 6px; }
   .impressionen figcaption { font-size: .8rem; padding: 1.2rem .5rem .4rem; }
   .fakten { margin: 0 16px; flex-direction: column; gap: .5rem; }
@@ -442,6 +454,12 @@ body.einfach .bereich h2 { margin-top: 2rem; }
   .nach-oben { width: 48px; height: 48px; right: 14px; bottom: calc(4.8rem + env(safe-area-inset-bottom)); }
   .nach-oben .ring { width: 48px; height: 48px; }
   .nach-oben .ic { width: 20px; height: 20px; }
+}
+/* Sehr kleine Handys (z. B. iPhone SE, 320 px): Leiste unten etwas enger beschriften */
+@media (max-width: 360px) {
+  .tabbar { padding-left: 2px; padding-right: 2px; }
+  .tabbar a { font-size: .66rem; letter-spacing: 0; }
+  .sprung a { font-size: 1.1rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

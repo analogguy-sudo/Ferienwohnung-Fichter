@@ -186,7 +186,7 @@ function zeige() {
   zeigeAusfluege();
   zeigeStimmen();
 
-  // Sprungmarken zu den Wohnungen (bei nur zwei Wohnungen statt doppelter Übersichtskarten)
+  // Umschalter zwischen den Wohnungen: bleibt oben stehen, solange man bei den Wohnungen ist
   const sprung = $("#wohnung-sprung");
   sprung.textContent = "";
   wohnungen.forEach((w, i) => {
@@ -194,7 +194,7 @@ function zeige() {
     a.href = "#" + w.id;
     a.innerHTML = "<span></span>";
     a.querySelector("span").textContent = String(i + 1).padStart(2, "0");
-    a.append(" " + feld(w, "name"), icon("pfeil"));
+    a.append(" " + feld(w, "name"));
     sprung.append(a);
   });
 
@@ -552,7 +552,24 @@ function markiereBereich() {
     if (ziel && !a.hidden && ziel.getBoundingClientRect().top < innerHeight * 0.4) aktiv = a;
   });
   tabbar.querySelectorAll("a").forEach(a => a === aktiv ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"));
+  // Wohnungs-Umschalter: die Wohnung markieren, die man gerade sieht
+  const umschalter = [...document.querySelectorAll("#wohnung-sprung a")];
+  let wohnungAktiv = umschalter[0];
+  umschalter.forEach(a => {
+    const w = document.querySelector(a.getAttribute("href"));
+    if (w && w.getBoundingClientRect().top < innerHeight * 0.45) wohnungAktiv = a;
+  });
+  umschalter.forEach(a => a === wohnungAktiv ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"));
 }
+// Höhen der festen Leisten als CSS-Werte: oben (Computer) und unten (Handy), damit nichts verdeckt wird
+function leistenHoehen() {
+  const html = document.documentElement;
+  html.style.setProperty("--leiste-h", (getComputedStyle(leiste).display === "none" ? 0 : leiste.offsetHeight) + "px");
+  html.style.setProperty("--tabbar-h", (getComputedStyle(tabbar).display === "none" ? 0 : tabbar.offsetHeight) + "px");
+}
+addEventListener("resize", leistenHoehen);
+addEventListener("load", leistenHoehen);   // nach dem Laden der Schriften stimmt die Höhe genau
+leistenHoehen();
 addEventListener("scroll", () => { if (!tabTick) { tabTick = true; requestAnimationFrame(markiereBereich); } }, { passive: true });
 window.addEventListener("scroll", pruefeLeiste, { passive: true });
 pruefeLeiste();
@@ -595,7 +612,9 @@ document.addEventListener("click", e => {
   const oben = anker ? anker.getBoundingClientRect().top + scrollY - 24 : 0;
   // Landet man unterhalb des Titelbilds, ist die feste Leiste da – um ihre Höhe weniger weit scrollen
   const leisteH = oben > $(".hero").offsetHeight - 80 ? leiste.offsetHeight : 0;
-  gleite(oben - leisteH);
+  // Bei einer Wohnung steht zusätzlich der Umschalter oben
+  const umschalterH = el.classList.contains("wohnung") ? $("#wohnung-sprung").offsetHeight + 8 : 0;
+  gleite(oben - leisteH - umschalterH);
 });
 
 // ---------- Nach oben ----------
