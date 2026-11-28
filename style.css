@@ -118,6 +118,8 @@ html[data-schrift="2"] .schrift, html[data-schrift="3"] .schrift { opacity: 1; b
 .schrift .aa { display: inline-flex; align-items: baseline; gap: .04rem; letter-spacing: 0; }
 .schrift .aa span { font-size: .72rem; }
 .schrift .aa span + span { font-size: 1rem; }
+/* Oben (Startseite und feste Leiste) sitzt der Knopf ganz rechts am Bildschirmrand, nicht an der Inhaltskante */
+.top .schrift, .leiste .schrift { margin-right: min(0px, calc(20px - (100vw - var(--breite)) / 2)); }
 .schrift .wort { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
 
 /* Hell/Dunkel-Knopf (Mond bzw. Sonne) */
@@ -359,6 +361,9 @@ body.einfach .bereich h2 { margin-top: 2rem; }
   .leiste { gap: .5rem 1.4rem; }
   .leiste .logo span { display: none; }
   .leiste .menu { gap: 1.2rem; }
+  .top { gap: .75rem 1.2rem; }
+  /* Kopfzeile in zwei Zeilen: oben Logo links, Sprache · Mond · aA rechts am Rand; darunter das Menü */
+  .top .menu { gap: 1.2rem; order: 3; width: 100%; }
 }
 @media (max-width: 1000px) {
   .kalender { grid-template-columns: repeat(2, 1fr); }
@@ -367,11 +372,11 @@ body.einfach .bereich h2 { margin-top: 2rem; }
   .buchung { position: static; }
 }
 @media (max-width: 760px) {
-  .top .logo { font-size: 1.35rem; }
+  .top .logo { font-size: 1.2rem; gap: .4rem; }
   .top .sprachen button { padding: .1rem .15rem; }
   .top .thema { width: 1.7rem; margin-left: -.3rem; }
   body { font-size: 1.12rem; }
-  .top { padding: 1rem 16px; gap: .5rem 1rem; }
+  .top { padding: 1rem 16px; gap: .5rem .7rem; }
   .top::after { left: 16px; right: 16px; }
   .logo { font-size: 1.5rem; gap: .5rem; }
   .logo .ic { width: 28px; height: 28px; padding: 5px; }
@@ -413,7 +418,7 @@ body.einfach .bereich h2 { margin-top: 2rem; }
   .leiste .menu::-webkit-scrollbar { display: none; }
   .leiste .menu { -webkit-mask-image: linear-gradient(90deg, #000 82%, transparent); mask-image: linear-gradient(90deg, #000 82%, transparent); padding-right: 2rem; }
   .leiste .menu a { white-space: nowrap; }
-  .menu { order: 3; width: 100%; flex-wrap: wrap; justify-content: space-between; gap: .2rem .6rem; }
+  .menu, .top .menu { order: 3; width: 100%; flex-wrap: wrap; justify-content: space-between; gap: .2rem .6rem; }
   .menu a { font-size: .88rem; letter-spacing: .05em; }
   /* Am Handy: Foto oben frei (das Dorf bleibt sichtbar), Text darunter auf Papier */
   .hero { display: block; min-height: 0; padding: 0; color: var(--ink); background: var(--paper); }
@@ -451,6 +456,14 @@ body.einfach .bereich h2 { margin-top: 2rem; }
   .tabbar { padding-left: 2px; padding-right: 2px; }
   .tabbar a { font-size: .66rem; letter-spacing: 0; }
   .sprung a { font-size: 1.1rem; }
+}
+/* Kleine Handys (iPhone SE/mini): Haus-Symbol oben weg, damit Logo, Sprache, Mond und aA in eine Zeile passen */
+@media (max-width: 385px) {
+  .top .logo .ic { display: none; }
+  .top .logo { font-size: 1.1rem; }
+}
+@media (max-width: 340px) {
+  .top .logo { font-size: .95rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
