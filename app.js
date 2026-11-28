@@ -4,7 +4,7 @@ const TEXTE = {
   de: {
     nav_wohnungen: "Wohnungen", nav_impressionen: "Impressionen", nav_ausfluege: "Ausflüge", nav_lage: "Lage", nav_kontakt: "Kontakt",
     kicker_impressionen: "Die Gegend", titel_impressionen: "Felsen, Wald & Burgen",
-    kicker_ausfluege: "In der Nähe", titel_ausfluege: "Ausflugsziele", auf_karte: "Auf der Karte",
+    kicker_ausfluege: "In der Nähe", titel_ausfluege: "Ausflugsziele", auf_karte: "Auf der Karte", zur_route: "Route & Beschreibung",
     kicker_stimmen: "Gästestimmen", titel_stimmen: "Das sagen unsere Gäste",
     stimmen_quelle: "über FeWo-direkt", alle_bewertungen: "Alle Bewertungen auf FeWo-direkt:",
     hero_kicker: "Dahner Felsenland · Pfälzerwald",
@@ -36,7 +36,7 @@ const TEXTE = {
   en: {
     nav_wohnungen: "Apartments", nav_impressionen: "Impressions", nav_ausfluege: "Day trips", nav_lage: "Location", nav_kontakt: "Contact",
     kicker_impressionen: "The area", titel_impressionen: "Rocks, forest & castles",
-    kicker_ausfluege: "Nearby", titel_ausfluege: "Places to visit", auf_karte: "View on map",
+    kicker_ausfluege: "Nearby", titel_ausfluege: "Places to visit", auf_karte: "View on map", zur_route: "Route & description",
     kicker_stimmen: "Guest reviews", titel_stimmen: "What our guests say",
     stimmen_quelle: "via FeWo-direkt", alle_bewertungen: "All reviews on FeWo-direkt:",
     hero_kicker: "Dahner Felsenland · Palatinate Forest",
@@ -68,7 +68,7 @@ const TEXTE = {
   fr: {
     nav_wohnungen: "Appartements", nav_impressionen: "Impressions", nav_ausfluege: "Excursions", nav_lage: "Situation", nav_kontakt: "Contact",
     kicker_impressionen: "La région", titel_impressionen: "Rochers, forêts & châteaux",
-    kicker_ausfluege: "À proximité", titel_ausfluege: "Idées d'excursions", auf_karte: "Voir sur la carte",
+    kicker_ausfluege: "À proximité", titel_ausfluege: "Idées d'excursions", auf_karte: "Voir sur la carte", zur_route: "Itinéraire & description",
     kicker_stimmen: "Avis des hôtes", titel_stimmen: "Ce que disent nos hôtes",
     stimmen_quelle: "via FeWo-direkt", alle_bewertungen: "Tous les avis sur FeWo-direkt :",
     hero_kicker: "Dahner Felsenland · Forêt du Palatinat",
@@ -311,11 +311,6 @@ function zeigeAusfluege() {
   liste.textContent = "";
   AUSFLUEGE.forEach((a, i) => {
     const li = document.createElement("li");
-    // Die ganze Karte ist ein Link: öffnet den Ort bei Google Maps (erst beim Klick, nichts eingebettet).
-    const link = document.createElement("a");
-    link.href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(a.suche);
-    link.target = "_blank";
-    link.rel = "noopener";
     const nr = document.createElement("span");
     nr.className = "nr";
     nr.textContent = String(i + 1).padStart(2, "0");
@@ -326,11 +321,20 @@ function zeigeAusfluege() {
     ort.textContent = a.ort[sprache];
     const text = document.createElement("p");
     text.textContent = a.text[sprache];
-    const mehr = document.createElement("span");
-    mehr.className = "mehr-link";
-    mehr.append(t("auf_karte"), icon("pfeil"));
-    link.append(nr, h, ort, text, mehr);
-    li.append(link);
+    // Nur Links (öffnen in neuem Tab), nichts eingebettet: Daten gehen erst beim Klick an Google bzw. die Tourist-Info.
+    const links = document.createElement("p");
+    links.className = "links";
+    const verweis = (href, text) => {
+      const l = document.createElement("a");
+      l.href = href;
+      l.target = "_blank";
+      l.rel = "noopener";
+      l.append(text, icon("pfeil"));
+      links.append(l);
+    };
+    verweis("https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(a.suche), t("auf_karte"));
+    if (a.route) verweis(a.route, t("zur_route"));
+    li.append(nr, h, ort, text, links);
     liste.append(li);
   });
 }

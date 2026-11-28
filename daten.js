@@ -54,14 +54,15 @@ const STANDARD_WOHNUNGEN = [
 
 // Ausflugsziele in der Nähe (Angaben aus Wanderführern und Tourismus-Seiten, Stand November 2026).
 // ort: kurze Ortsangabe; text: ein bis zwei Sätze. Bewusst ohne Fahrzeiten, die nicht belegt sind.
+// suche: Suchbegriff für Google Maps; route: offizielle Seite der Tourist-Info (nur verlinkt, nichts eingebettet).
 const AUSFLUEGE = [
-  { name: "Wegelnburg", suche: "Wegelnburg, Schönau (Pfalz)",
+  { name: "Wegelnburg", suche: "Wegelnburg, Schönau (Pfalz)", route: "https://www.dahner-felsenland.net/vg_dahner_felsenland/Tourismus/Wandern/Premiumwanderwege/Deutsch-franz%C3%B6sischer%20Burgenweg%2032,8%20km/",
     ort: { de: "Zu Fuß ab Schönau, ca. 45–60 Minuten", en: "On foot from Schönau, approx. 45–60 minutes", fr: "À pied depuis Schönau, env. 45 à 60 minutes" },
     text: { de: "Mit 572 Metern die höchstgelegene Burgruine der Pfalz: eine Wasgauburg aus dem 13. Jahrhundert auf einem freistehenden Felsen.",
             en: "At 572 metres the highest castle ruin in the Palatinate: a 13th-century Wasgau castle on a free-standing rock.",
             fr: "Avec 572 mètres, la ruine de château la plus haute du Palatinat : un château du Wasgau du XIIIe siècle sur un rocher isolé." } },
-  { name: "Deutsch-Französischer Burgenweg", suche: "Deutsch-Französischer Burgenweg, Schönau (Pfalz)",
-    ort: { de: "Premiumwanderweg, 32,8 km", en: "Premium hiking trail, 32.8 km", fr: "Sentier de randonnée premium, 32,8 km" },
+  { name: "Deutsch-Französischer Burgenweg", suche: "Deutsch-Französischer Burgenweg, Schönau (Pfalz)", route: "https://www.dahner-felsenland.net/vg_dahner_felsenland/Tourismus/Wandern/Premiumwanderwege/Deutsch-franz%C3%B6sischer%20Burgenweg%2032,8%20km/",
+    ort: { de: "Premiumwanderweg, 32,8 km · Start in Schönau", en: "Premium hiking trail, 32.8 km · starts in Schönau", fr: "Sentier premium, 32,8 km · départ à Schönau" },
     text: { de: "Verbindet die Burgen auf beiden Seiten der Grenze, darunter Wegelnburg und Fleckenstein. Auch in kürzeren Schleifen zu gehen.",
             en: "Links the castles on both sides of the border, including Wegelnburg and Fleckenstein. Can also be walked in shorter loops.",
             fr: "Relie les châteaux des deux côtés de la frontière, dont le Wegelnburg et le Fleckenstein. Possible aussi en boucles plus courtes." } },
@@ -75,8 +76,8 @@ const AUSFLUEGE = [
     text: { de: "Die einzige noch bewohnte Burganlage der Pfalz, auf einem Felsklotz über dem Dorf. Besichtigung mit Führung.",
             en: "The only castle in the Palatinate that is still lived in, perched on a rock above the village. Visits with a guided tour.",
             fr: "Le seul château encore habité du Palatinat, perché sur un rocher au-dessus du village. Visite guidée." } },
-  { name: "Dahner Felsenpfad", suche: "Dahner Felsenpfad, Dahn",
-    ort: { de: "Dahn, Premiumwanderweg, ca. 12 km", en: "Dahn, premium hiking trail, approx. 12 km", fr: "Dahn, sentier premium, env. 12 km" },
+  { name: "Dahner Felsenpfad", suche: "Dahner Felsenpfad, Dahn", route: "https://www.dahner-felsenland.net/vg_dahner_felsenland/Tourismus/Wandern/Premiumwanderwege/Dahner%20Felsenpfad%2012,7%20km/",
+    ort: { de: "Dahn, Premiumwanderweg, ca. 12,5 km", en: "Dahn, premium hiking trail, approx. 12.5 km", fr: "Dahn, sentier premium, env. 12,5 km" },
     text: { de: "Der Klassiker unter den Felsenwegen: schmale Pfade zwischen roten Sandsteintürmen – für trittsichere Wanderer.",
             en: "The classic among the rock trails: narrow paths between red sandstone towers – for sure-footed hikers.",
             fr: "Le classique des sentiers de rochers : chemins étroits entre des tours de grès rouge – pour randonneurs au pied sûr." } },
