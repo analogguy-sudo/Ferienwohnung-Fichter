@@ -525,7 +525,7 @@ function beobachte() {
     el.dataset.beobachtet = "1";
     // Geschwister nacheinander einblenden (leicht versetzt)
     const i = [...el.parentElement.children].indexOf(el);
-    el.style.transitionDelay = (i % 3) * 90 + "ms";
+    el.style.transitionDelay = (i % 3) * 70 + "ms";
     sichtbarBeobachter.observe(el);
   });
 }
