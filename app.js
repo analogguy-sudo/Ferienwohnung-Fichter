@@ -474,6 +474,15 @@ window.addEventListener("resize", () => {
   if (monateSichtbar() !== spalten) { spalten = monateSichtbar(); zeige(); }
 });
 
+// ---------- Titelbild ----------
+// Ein im Admin hochgeladenes Titelbild ersetzt das Standardfoto; dessen Bildzeile passt dann nicht mehr.
+const heroFoto = $(".hero-foto");
+function pruefeTitelbild() {
+  if (heroFoto.complete && heroFoto.naturalWidth) $(".bildzeile").hidden = !heroFoto.currentSrc.endsWith("bilder/titelbild.jpg");
+}
+heroFoto.addEventListener("load", pruefeTitelbild);
+pruefeTitelbild();
+
 // ---------- Nach oben ----------
 const nachOben = $(".nach-oben");
 const ring = nachOben.querySelector("circle");
