@@ -68,7 +68,6 @@ h1, h2, h3, h4 { font-family: var(--display); font-weight: 400; text-transform: 
 /* Schrift größer: als Glasknopf unten links und als Link in der Fußzeile */
 .schrift { display: inline-flex; align-items: center; gap: .45rem; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; font-family: var(--edge); font-weight: 600; line-height: 1; }
 .schrift:hover .wort { text-decoration: underline; text-underline-offset: 4px; }
-.schrift.im-titel { margin-top: 1.4rem; color: rgba(255,255,255,.9); }
 .leiste .schrift { padding-left: 1.2rem; border-left: 1px solid var(--rule); }
 .leiste .schrift:hover { color: var(--fels); }
 .schrift .aa { display: inline-flex; align-items: baseline; gap: .05rem; letter-spacing: 0; }
@@ -317,7 +316,6 @@ body.einfach .bereich h2 { margin-top: 2rem; }
   .top::after { left: 16px; right: 16px; }
   .logo { font-size: 1.5rem; gap: .5rem; }
   .logo .ic { width: 28px; height: 28px; padding: 5px; }
-  .schrift.im-titel { color: var(--ink); margin-top: 1.2rem; }
   .leiste .schrift { padding-left: 0; border-left: 0; }
   .leiste .schrift .wort { display: none; }   /* am Handy in der Leiste nur „aA“ (Platz); Klartext steht im Titel und in der Fußzeile */
   /* feste Leiste am Handy: Haus-Symbol links, Menü in einer Zeile zum Wischen, Sprache rechts */
