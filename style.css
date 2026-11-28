@@ -111,15 +111,14 @@ h1, h2, h3, h4 { font-family: var(--display); font-weight: 400; text-transform: 
 .sprachen button { background: none; border: 0; border-bottom: 1px solid transparent; padding: .1rem .25rem; color: inherit; opacity: .8; font-size: .9rem; cursor: pointer; }
 .sprachen button[aria-pressed="true"] { opacity: 1; border-color: currentColor; }
 
-/* Schrift größer: als Glasknopf unten links und als Link in der Fußzeile */
-.schrift { display: inline-flex; align-items: center; gap: .45rem; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; font-family: var(--edge); font-weight: 600; line-height: 1; }
-.schrift:hover .wort { text-decoration: underline; text-underline-offset: 4px; }
-.leiste .schrift { padding-left: 1.2rem; border-left: 1px solid var(--rule); }
-.leiste .schrift:hover { color: var(--fels); }
-.schrift .aa { display: inline-flex; align-items: baseline; gap: .05rem; letter-spacing: 0; }
-.schrift .aa span { font-size: .9rem; }
-.schrift .aa span + span { font-size: 1.25rem; }
-.schrift .wort { font-size: .88rem; text-transform: uppercase; letter-spacing: .1em; }
+/* Schrift größer: kleiner umrahmter „aA“-Knopf, immer ganz rechts. Das Wort steht nur für Vorleseprogramme und im Tooltip */
+.schrift { display: inline-flex; align-items: center; justify-content: center; min-width: 2.1rem; height: 2rem; padding: 0 .4rem; border: 1px solid currentColor; border-radius: 7px; background: none; color: inherit; cursor: pointer; font-family: var(--edge); font-weight: 600; line-height: 1; opacity: .85; transition: background-color .2s, color .2s, opacity .2s; }
+.schrift:hover { opacity: 1; background: var(--ink); color: var(--paper); border-color: var(--ink); }
+html[data-schrift="2"] .schrift, html[data-schrift="3"] .schrift { opacity: 1; background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.schrift .aa { display: inline-flex; align-items: baseline; gap: .04rem; letter-spacing: 0; }
+.schrift .aa span { font-size: .72rem; }
+.schrift .aa span + span { font-size: 1rem; }
+.schrift .wort { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
 
 /* Hell/Dunkel-Knopf (Mond bzw. Sonne) */
 .thema { display: inline-flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; opacity: .85; }
@@ -329,9 +328,9 @@ h1, h2, h3, h4 { font-family: var(--display); font-weight: 400; text-transform: 
 .nach-oben .ring { grid-area: 1 / 1; width: 56px; height: 56px; transform: rotate(-90deg); }
 .nach-oben .ring circle { fill: none; stroke: var(--fels); stroke-width: 1.5; stroke-linecap: round; transition: stroke-dashoffset .1s linear; }
 .nach-oben:hover .ring circle { stroke: var(--paper); }
-.fuss .schrift { margin-left: auto; }
+.fuss .schrift { order: 9; }            /* ganz rechts am Rand */
+.fuss .hoch-link { margin-left: auto; }
 .fuss .thema { margin-left: auto; }
-.fuss .thema + .schrift { margin-left: 0; }
 .hoch-link { display: inline-flex; align-items: center; gap: .5rem; padding: 0; border: 0; background: none; color: var(--ink); cursor: pointer; font: inherit; letter-spacing: inherit; text-transform: inherit; }
 .hoch-link .ic { width: 18px; height: 18px; padding: 3px; border: 1px solid currentColor; border-radius: 50%; transition: transform .3s cubic-bezier(.2,.8,.2,1); }
 .hoch-link:hover .ic { transform: translateY(-3px); }
@@ -358,7 +357,7 @@ body.einfach .bereich h2 { margin-top: 2rem; }
 /* Tablets (iPad hoch/quer) und kleine Laptops: feste Leiste oben kompakter, damit alles hineinpasst */
 @media (max-width: 1100px) {
   .leiste { gap: .5rem 1.4rem; }
-  .leiste .logo span, .leiste .schrift .wort { display: none; }
+  .leiste .logo span { display: none; }
   .leiste .menu { gap: 1.2rem; }
 }
 @media (max-width: 1000px) {
@@ -376,8 +375,6 @@ body.einfach .bereich h2 { margin-top: 2rem; }
   .top::after { left: 16px; right: 16px; }
   .logo { font-size: 1.5rem; gap: .5rem; }
   .logo .ic { width: 28px; height: 28px; padding: 5px; }
-  .leiste .schrift { padding-left: 0; border-left: 0; }
-  .leiste .schrift .wort { display: none; }   /* am Handy in der Leiste nur „aA“ (Platz); Klartext steht im Titel und in der Fußzeile */
   /* feste Leiste am Handy: Haus-Symbol links, Menü in einer Zeile zum Wischen, Sprache rechts */
   /* Am Handy ersetzt die untere Leiste die obere */
   .leiste { display: none; }
@@ -408,7 +405,7 @@ body.einfach .bereich h2 { margin-top: 2rem; }
   body { padding-bottom: calc(var(--tabbar-h, 5rem) + 1rem); }
   /* Fußzeile am Handy: „Nach oben“ entfällt (dafür gibt es „Start“), „Schrift größer“ eigene Zeile */
   .fuss .hoch-link { display: none; }
-  .fuss .schrift { margin-left: 0; width: 100%; padding: .4rem 0; }
+  .fuss .schrift { margin-left: auto; }
   .leiste { gap: .8rem; padding: .55rem 16px; }
   .leiste .logo span { display: none; }
 
