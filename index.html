@@ -21,7 +21,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" as="image" href="https://owbbsnujnkhyyqvagtai.supabase.co/storage/v1/object/public/fewo/seite/titelbild.jpg" fetchpriority="high"><!-- Titelbild so früh wie möglich laden -->
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="style.css?v=48">
+<link rel="stylesheet" href="style.css?v=49">
 <script src="schrift.js?v=5"></script><!-- nach dem Stylesheet: braucht die fertige Grundgröße -->
 </head>
 <body>
@@ -77,7 +77,33 @@
     <button type="button" tabindex="-1" data-lang="fr">FR</button>
   </div>
   <button type="button" tabindex="-1" class="thema" aria-label="Dunkle Ansicht"><svg class="ic"><use href="#i-mond"/></svg></button>
+  <button type="button" tabindex="-1" class="menue-knopf" aria-expanded="false" aria-controls="menue"><span class="striche" aria-hidden="true"></span><span data-t="menue">Menü</span></button>
   <button type="button" tabindex="-1" class="schrift"><span class="aa" aria-hidden="true"><span>A</span><span>A</span></span><span class="wort">Schrift größer</span></button>
+</div>
+
+<!-- Menü am Handy: groß und übersichtlich über die ganze Fläche -->
+<div id="menue" class="menue" role="dialog" aria-modal="true" aria-label="Menü" hidden>
+  <div class="menue-kopf">
+    <span class="logo"><svg class="ic"><use href="#i-haus"/></svg><span>Ferienwohnung Fichter</span></span>
+    <button type="button" class="menue-zu"><span data-t="schliessen">Schließen</span> <span aria-hidden="true">×</span></button>
+  </div>
+  <nav class="menue-liste" aria-label="Menü">
+    <a href="#start" data-t="nav_start">Startseite</a>
+    <a href="#wohnungen" data-t="nav_wohnungen">Wohnungen</a>
+    <a href="#impressionen" class="nav-impressionen" data-t="nav_impressionen" hidden>Impressionen</a>
+    <a href="#ausfluege" data-t="nav_ausfluege">Ausflüge</a>
+    <a href="#lage" data-t="nav_lage">Lage</a>
+    <a href="#kontakt" data-t="nav_kontakt">Kontakt</a>
+  </nav>
+  <div class="menue-fuss">
+    <div class="sprachen" role="group" aria-label="Sprache / Language / Langue">
+      <button type="button" data-lang="de">DE</button>
+      <button type="button" data-lang="en">EN</button>
+      <button type="button" data-lang="fr">FR</button>
+    </div>
+    <button type="button" class="thema" aria-label="Dunkle Ansicht"><svg class="ic"><use href="#i-mond"/></svg></button>
+    <button type="button" class="schrift"><span class="aa" aria-hidden="true"><span>A</span><span>A</span></span><span class="wort">Schrift größer</span></button>
+  </div>
 </div>
 
 <main>
@@ -227,6 +253,6 @@
 </template>
 
 <script src="daten.js?v=29"></script>
-<script src="app.js?v=48"></script>
+<script src="app.js?v=49"></script>
 </body>
 </html>

@@ -129,6 +129,32 @@ h1, h2, h3, h4 { font-family: var(--display); font-weight: 400; text-transform: 
 .leiste .logo .ic { width: 28px; height: 28px; padding: 5px; }
 .leiste .menu a:hover { color: var(--fels); }
 
+/* Menü-Knopf (nur am Handy in der festen Leiste) und Menü über die ganze Fläche */
+.menue-knopf { display: none; align-items: center; gap: .6rem; margin-left: auto; padding: .45rem .9rem; border: 1px solid var(--ink); background: none; color: var(--ink); cursor: pointer;
+  font-family: var(--edge); font-weight: 600; font-size: 1rem; letter-spacing: .12em; text-transform: uppercase; }
+.striche, .striche::before, .striche::after { display: block; width: 18px; height: 1.5px; background: currentColor; }
+.striche { position: relative; }
+.striche::before, .striche::after { content: ""; position: absolute; left: 0; }
+.striche::before { top: -6px; }
+.striche::after { top: 6px; }
+.menue { position: fixed; inset: 0; z-index: 300; display: flex; flex-direction: column; padding: 1rem 20px max(1.5rem, env(safe-area-inset-bottom)); background: var(--paper); color: var(--ink); overflow-y: auto; }
+.menue[hidden] { display: none !important; }
+html.menue-offen, html.menue-offen body { overflow: hidden; }
+.menue-kopf { display: flex; align-items: center; justify-content: space-between; padding-bottom: 1rem; border-bottom: 1px solid var(--rule); }
+.menue-kopf .logo { font-size: 1.3rem; margin: 0; }
+.menue-kopf .logo .ic { width: 28px; height: 28px; padding: 5px; }
+.menue-zu { display: inline-flex; align-items: center; gap: .4rem; padding: .45rem .9rem; border: 1px solid var(--ink); background: none; color: var(--ink); cursor: pointer;
+  font-family: var(--edge); font-weight: 600; font-size: 1rem; letter-spacing: .12em; text-transform: uppercase; }
+.menue-zu span[aria-hidden] { font-size: 1.4rem; line-height: .8; letter-spacing: 0; }
+.menue-liste { display: flex; flex-direction: column; margin: 1rem 0; }
+.menue-liste a { padding: .9rem 0; border-bottom: 1px solid var(--rule); color: var(--ink); text-decoration: none; font-family: var(--display); font-size: 2.4rem; letter-spacing: .03em; text-transform: uppercase; line-height: 1; }
+.menue-liste a:active { color: var(--fels); }
+.menue-fuss { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.6rem; margin-top: auto; padding-top: 1.2rem; }
+.menue-fuss .sprachen button { font-size: 1.05rem; padding: .3rem .5rem; color: var(--ink); }
+.menue-fuss .thema { width: 2.4rem; height: 2.4rem; color: var(--ink); }
+.menue-fuss .thema .ic { width: 1.5rem; height: 1.5rem; }
+.menue-fuss .schrift { color: var(--ink); }
+
 /* ---------- Titelblatt: Foto über die ganze Breite ---------- */
 .hero { position: relative; min-height: 100vh; min-height: 100svh; display: flex; align-items: flex-end; padding: 9rem var(--rand) 4.5rem; color: #fff; overflow: hidden; background: #2b2a26; }
 .hero-foto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% var(--titel-y, 40%); }
@@ -374,6 +400,9 @@ body.einfach .bereich h2 { margin-top: 2rem; }
   /* feste Leiste am Handy: Haus-Symbol links, Menü in einer Zeile zum Wischen, Sprache rechts */
   .leiste { gap: .8rem; padding: .55rem 16px; }
   .leiste .logo span { display: none; }
+  /* In der festen Leiste nur Haus + „Menü“; alles andere steckt im großen Menü */
+  .leiste .menu, .leiste .sprachen, .leiste .thema, .leiste .schrift { display: none !important; }
+  .leiste .menue-knopf { display: inline-flex; }
   .leiste .menu { order: 0; width: auto; flex: 1; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; gap: 1rem; }
   .leiste .menu::-webkit-scrollbar { display: none; }
   .leiste .menu { -webkit-mask-image: linear-gradient(90deg, #000 82%, transparent); mask-image: linear-gradient(90deg, #000 82%, transparent); padding-right: 2rem; }

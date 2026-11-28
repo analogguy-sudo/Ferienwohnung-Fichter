@@ -2,6 +2,7 @@
 
 const TEXTE = {
   de: {
+    nav_start: "Startseite", menue: "Menü", schliessen: "Schließen",
     nav_wohnungen: "Wohnungen", nav_impressionen: "Impressionen", nav_ausfluege: "Ausflüge", nav_lage: "Lage", nav_kontakt: "Kontakt",
     kicker_impressionen: "Die Gegend", titel_impressionen: "Felsen, Wald & Burgen",
     kicker_ausfluege: "In der Nähe", titel_ausfluege: "Ausflugsziele", auf_karte: "Auf der Karte", zur_route: "Route & Beschreibung",
@@ -34,6 +35,7 @@ const TEXTE = {
     impressum: "Impressum & Datenschutz"
   },
   en: {
+    nav_start: "Home", menue: "Menu", schliessen: "Close",
     nav_wohnungen: "Apartments", nav_impressionen: "Impressions", nav_ausfluege: "Day trips", nav_lage: "Location", nav_kontakt: "Contact",
     kicker_impressionen: "The area", titel_impressionen: "Rocks, forest & castles",
     kicker_ausfluege: "Nearby", titel_ausfluege: "Places to visit", auf_karte: "View on map", zur_route: "Route & description",
@@ -66,6 +68,7 @@ const TEXTE = {
     impressum: "Legal notice & privacy"
   },
   fr: {
+    nav_start: "Accueil", menue: "Menu", schliessen: "Fermer",
     nav_wohnungen: "Appartements", nav_impressionen: "Impressions", nav_ausfluege: "Excursions", nav_lage: "Situation", nav_kontakt: "Contact",
     kicker_impressionen: "La région", titel_impressionen: "Rochers, forêts & châteaux",
     kicker_ausfluege: "À proximité", titel_ausfluege: "Idées d'excursions", auf_karte: "Voir sur la carte", zur_route: "Itinéraire & description",
@@ -544,6 +547,25 @@ pruefeLeiste();
 if ("scrollRestoration" in history) history.scrollRestoration = "manual";
 if (location.hash) history.replaceState(null, "", location.pathname + location.search);
 window.scrollTo(0, 0);
+
+// ---------- Menü am Handy (ganze Fläche) ----------
+const menue = $("#menue"), menueKnopf = $(".menue-knopf");
+function menueAuf() {
+  menue.hidden = false;
+  menueKnopf.setAttribute("aria-expanded", "true");
+  document.documentElement.classList.add("menue-offen");
+  menue.querySelector(".menue-liste a").focus();
+}
+function menueZu() {
+  if (menue.hidden) return;
+  menue.hidden = true;
+  menueKnopf.setAttribute("aria-expanded", "false");
+  document.documentElement.classList.remove("menue-offen");
+}
+menueKnopf.onclick = menueAuf;
+$(".menue-zu").onclick = () => { menueZu(); menueKnopf.focus(); };
+menue.querySelectorAll(".menue-liste a").forEach(a => a.addEventListener("click", menueZu));
+addEventListener("keydown", e => { if (e.key === "Escape") menueZu(); });
 
 // ---------- Weiches Gleiten zu den Bereichen ----------
 // Eigene, sanfte Bewegung statt des harten Sprungs des Browsers: langsam anfahren, gleiten, weich ankommen.
