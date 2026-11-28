@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex"><!-- Testversion: vor dem richtigen Start entfernen -->
 <title>Ferienwohnung Fichter</title>
 <meta name="description" content="Zwei Ferienwohnungen in Schönau im Dahner Felsenland, mitten im Pfälzerwald – zwischen Wald, Burgen und roten Sandsteinfelsen.">
@@ -21,7 +21,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" as="image" href="https://owbbsnujnkhyyqvagtai.supabase.co/storage/v1/object/public/fewo/seite/titelbild.jpg" fetchpriority="high"><!-- Titelbild so früh wie möglich laden -->
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="style.css?v=51">
+<link rel="stylesheet" href="style.css?v=53">
 <script src="schrift.js?v=5"></script><!-- nach dem Stylesheet: braucht die fertige Grundgröße -->
 </head>
 <body>
@@ -81,6 +81,9 @@
   <button type="button" tabindex="-1" class="thema" aria-label="Dunkle Ansicht"><svg class="ic"><use href="#i-mond"/></svg></button>
   <button type="button" tabindex="-1" class="schrift"><span class="aa" aria-hidden="true"><span>A</span><span>A</span></span><span class="wort">Schrift größer</span></button>
 </div>
+
+<!-- iPhone: Streifen hinter Uhrzeit/Akku, damit beim Scrollen kein Text darunter durchscheint -->
+<div class="statusleiste" aria-hidden="true"></div>
 
 <!-- Untere Leiste am Handy (wie in iPhone-Apps): erscheint nach dem Titelbild -->
 <nav class="tabbar" aria-label="Menü">
@@ -239,6 +242,6 @@
 </template>
 
 <script src="daten.js?v=29"></script>
-<script src="app.js?v=52"></script>
+<script src="app.js?v=53"></script>
 </body>
 </html>

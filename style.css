@@ -130,7 +130,7 @@ h1, h2, h3, h4 { font-family: var(--display); font-weight: 400; text-transform: 
 .leiste .menu a:hover { color: var(--fels); }
 
 /* Untere Leiste (nur am Handy, wie in iPhone-Apps) */
-.tabbar { display: none; }
+.tabbar, .statusleiste { display: none; }
 
 /* ---------- Titelblatt: Foto über die ganze Breite ---------- */
 .hero { position: relative; min-height: 100vh; min-height: 100svh; display: flex; align-items: flex-end; padding: 9rem var(--rand) 4.5rem; color: #fff; overflow: hidden; background: #2b2a26; }
@@ -377,6 +377,18 @@ body.einfach .bereich h2 { margin-top: 2rem; }
   /* feste Leiste am Handy: Haus-Symbol links, Menü in einer Zeile zum Wischen, Sprache rechts */
   /* Am Handy ersetzt die untere Leiste die obere */
   .leiste { display: none; }
+  /* Kopfzeile auf dem Titelbild unter Uhrzeit/Akku beginnen lassen (iPhone mit viewport-fit=cover) */
+  .top { padding-top: calc(1rem + env(safe-area-inset-top)); }
+  .statusleiste { display: block; position: fixed; top: 0; left: 0; right: 0; z-index: 96; height: env(safe-area-inset-top); background: var(--paper);
+    opacity: 0; transition: opacity .3s; pointer-events: none; }
+  .statusleiste.da { opacity: 1; }
+  /* Nach-oben-Knopf entfällt: „Start“ in der Leiste erledigt das und nichts wird verdeckt */
+  .nach-oben { display: none; }
+  /* Kartenknöpfe gleich breit untereinander */
+  .karten { flex-direction: column; }
+  .karten .knopf { width: 100%; justify-content: space-between; }
+  /* weniger Leerraum zwischen Lage und Kontakt */
+  #kontakt { padding-top: 1.5rem; }
   .tabbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 95; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr;
     padding: .45rem 6px max(.45rem, env(safe-area-inset-bottom)); background: var(--paper); border-top: 1px solid var(--rule);
     box-shadow: 0 -6px 20px -12px rgba(22,21,19,.25);

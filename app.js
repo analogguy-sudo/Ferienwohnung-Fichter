@@ -535,7 +535,7 @@ function pruefeLeiste() {
   const an = leisteDa ? scrollY > grenze - 220 : scrollY > grenze - 80;
   if (an === leisteDa) return;
   leisteDa = an;
-  [leiste, tabbar].forEach(el => {
+  [leiste, tabbar, $(".statusleiste")].forEach(el => {
     el.classList.toggle("da", an);
     el.querySelectorAll("a, button").forEach(x => x.tabIndex = an ? 0 : -1);
   });
