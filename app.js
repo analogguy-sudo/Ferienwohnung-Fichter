@@ -2,7 +2,7 @@
 
 const TEXTE = {
   de: {
-    nav_start: "Startseite", tab_gegend: "Gegend",
+    nav_start: "Startseite", tab_gegend: "Gegend", tab_start: "Start", tab_wohnungen: "Wohnungen",
     nav_wohnungen: "Wohnungen", nav_impressionen: "Impressionen", nav_ausfluege: "Ausflüge", nav_lage: "Lage", nav_kontakt: "Kontakt",
     kicker_impressionen: "Die Gegend", titel_impressionen: "Felsen, Wald & Burgen",
     kicker_ausfluege: "In der Nähe", titel_ausfluege: "Ausflugsziele", auf_karte: "Auf der Karte", zur_route: "Route & Beschreibung",
@@ -35,7 +35,7 @@ const TEXTE = {
     impressum: "Impressum & Datenschutz"
   },
   en: {
-    nav_start: "Home", tab_gegend: "Area",
+    nav_start: "Home", tab_gegend: "Area", tab_start: "Home", tab_wohnungen: "Apartments",
     nav_wohnungen: "Apartments", nav_impressionen: "Impressions", nav_ausfluege: "Day trips", nav_lage: "Location", nav_kontakt: "Contact",
     kicker_impressionen: "The area", titel_impressionen: "Rocks, forest & castles",
     kicker_ausfluege: "Nearby", titel_ausfluege: "Places to visit", auf_karte: "View on map", zur_route: "Route & description",
@@ -68,7 +68,7 @@ const TEXTE = {
     impressum: "Legal notice & privacy"
   },
   fr: {
-    nav_start: "Accueil", tab_gegend: "Région",
+    nav_start: "Accueil", tab_gegend: "Région", tab_start: "Accueil", tab_wohnungen: "Logements",
     nav_wohnungen: "Appartements", nav_impressionen: "Impressions", nav_ausfluege: "Excursions", nav_lage: "Situation", nav_kontakt: "Contact",
     kicker_impressionen: "La région", titel_impressionen: "Rochers, forêts & châteaux",
     kicker_ausfluege: "À proximité", titel_ausfluege: "Idées d'excursions", auf_karte: "Voir sur la carte", zur_route: "Itinéraire & description",
