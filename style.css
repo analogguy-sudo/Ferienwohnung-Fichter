@@ -86,7 +86,7 @@ h1, h2, h3, h4 { font-family: var(--display); font-weight: 400; text-transform: 
 /* Kein Filmkorn-Overlay: ein bildschirmfüllender SVG-Filter flackert in Safari beim Scrollen. */
 
 /* Kleine Beschriftungen wie am Filmrand */
-.kicker, .bildzeile, .fakten, .menu a, .sprachen button, .knopf, .eckdaten, .legende, .wtag, .mehr-link, .stimmen footer, .fuss {
+.kicker, .bildzeile, .fakten, .menu a, .sprachen button, .knopf, .eckdaten, .legende, .wtag, .stimmen footer, .fuss {
   font-family: var(--edge); text-transform: uppercase; letter-spacing: .14em;
 }
 .kicker { margin: 0 0 .7rem; font-size: .98rem; color: var(--amber); }
@@ -188,22 +188,6 @@ h1, h2, h3, h4 { font-family: var(--display); font-weight: 400; text-transform: 
 .sprung a:hover { color: var(--fels); }
 .sprung a[aria-current] { background: var(--ink); color: var(--paper); }
 .sprung a[aria-current] span { color: var(--paper); opacity: .7; }
-
-/* ---------- Übersicht: zwei Wohnungen nebeneinander ---------- */
-.uebersicht { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2.5rem; margin-bottom: clamp(3.5rem, 8vw, 6rem); }
-.karte-w { display: flex; flex-direction: column; color: inherit; text-decoration: none; }
-.karte-bild { aspect-ratio: 3 / 2; background: var(--paper-deep) center / cover; display: flex; align-items: center; justify-content: center; transition: filter .3s; }
-.karte-w:hover .karte-bild { filter: brightness(1.06); }
-.karte-bild.leer .ic { width: 30px; height: 30px; color: var(--amber); }
-.karte-text { display: flex; flex-direction: column; gap: .3rem; padding-top: 1.1rem; }
-.karte-text h3 { font-size: 2.2rem; }
-.karte-w:hover h3 { color: var(--fels); }
-.karte-text .klein { margin: 0; color: var(--ink-soft); font-size: 1.05rem; }
-.karte-text .klein:empty { display: none; }
-.karte-fuss { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .5rem 1rem; margin-top: .6rem; padding-top: .8rem; border-top: 1px solid var(--rule); }
-.karte-fuss p { color: var(--ink-soft); }
-.karte-fuss strong { font-family: var(--display); font-weight: 400; font-size: 1.7rem; letter-spacing: .03em; color: var(--ink); }
-.karte-fuss .mehr-link { white-space: nowrap; display: inline-flex; align-items: center; gap: .5rem; font-size: .82rem; font-weight: 600; color: var(--fels); }
 
 /* ---------- Wohnung ---------- */
 .wohnung { padding-top: clamp(2.5rem, 6vw, 4rem); margin-top: clamp(2.5rem, 6vw, 4rem); border-top: 1px solid var(--rule); }
@@ -431,8 +415,8 @@ body.einfach .bereich h2 { margin-top: 2rem; }
   .leiste .menu::-webkit-scrollbar { display: none; }
   .leiste .menu { -webkit-mask-image: linear-gradient(90deg, #000 82%, transparent); mask-image: linear-gradient(90deg, #000 82%, transparent); padding-right: 2rem; }
   .leiste .menu a { white-space: nowrap; }
-  .menu { order: 3; width: 100%; flex-wrap: wrap; gap: .2rem 1.1rem; }
-  .menu a { font-size: .92rem; letter-spacing: .08em; }
+  .menu { order: 3; width: 100%; flex-wrap: wrap; justify-content: space-between; gap: .2rem .6rem; }
+  .menu a { font-size: .88rem; letter-spacing: .05em; }
   /* Am Handy: Foto oben frei (das Dorf bleibt sichtbar), Text darunter auf Papier */
   .hero { display: block; min-height: 0; padding: 0; color: var(--ink); background: var(--paper); }
   .hero-foto { position: relative; height: 62svh; }
@@ -450,7 +434,6 @@ body.einfach .bereich h2 { margin-top: 2rem; }
   .fakten { margin: 0 16px; flex-direction: column; gap: .5rem; }
   .hinweis-sprache { margin: 1.5rem 16px 0; }
   .bereich { padding: 3.5rem 16px; }
-  .uebersicht { grid-template-columns: 1fr; gap: 2.2rem; }
   .fotos, .fotos[data-anzahl] { grid-template-columns: 1fr 1fr; grid-template-rows: 240px 110px; }
   .fotos button.gross { grid-column: 1 / -1; grid-row: auto; }
   .fotos button:nth-child(n+4) { display: none; }
