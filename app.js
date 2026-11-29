@@ -584,7 +584,7 @@ window.scrollTo(0, 0);
 
 // ---------- Weiches Gleiten zu den Bereichen ----------
 // Eigene, sanfte Bewegung statt des harten Sprungs des Browsers: langsam anfahren, gleiten, weich ankommen.
-// Dauer je nach Strecke 0,5–0,9 s. Scrollt oder tippt man dazwischen, hört sie sofort auf.
+// Dauer je nach Strecke 0,55–1 s. Scrollt oder tippt man dazwischen, hört sie sofort auf.
 const ruhig = matchMedia("(prefers-reduced-motion: reduce)").matches;
 let gleitet = null;
 function gleite(ziel) {
@@ -593,17 +593,17 @@ function gleite(ziel) {
   cancelAnimationFrame(gleitet);
   // Fotos unterwegs vorher laden, damit nichts mitten im Gleiten nachgeladen werden muss
   document.querySelectorAll('img[loading="lazy"]').forEach(i => { i.loading = "eager"; i.decoding = "async"; });
+  // Weite Wege: erst ohne Bewegung bis knapp vor das Ziel, dann nur das letzte Stück ruhig hineingleiten.
+  // So rast nie die ganze Seite verwischt vorbei, man sieht nur, wie der Bereich gelassen heranfährt.
+  const stueck = innerHeight * 0.85;
+  if (Math.abs(ziel - scrollY) > stueck) window.scrollTo(0, ziel - Math.sign(ziel - scrollY) * stueck);
   const start = scrollY, weg = ziel - start, beginn = performance.now();
-  // Feder wie bei Apple (kritisch gedämpft, ohne Nachwippen): sofort sanft los, kräftig, lange weich ausrollen.
-  // Antwortzeit wächst etwas mit der Strecke (0,6–0,8 s), fertig nach gut einer Sekunde.
-  const antwort = Math.min(.8, .6 + Math.abs(weg) / 20000);
-  const w = 2 * Math.PI / antwort;
+  const dauer = 550 + 450 * Math.min(1, Math.abs(weg) / stueck);   // höchstens 1 Sekunde
+  const kurve = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;   // sanft an, sanft aus
   const schritt = jetzt => {
-    const t = (jetzt - beginn) / 1000;
-    const rest = (1 + w * t) * Math.exp(-w * t);
-    if (rest * Math.abs(weg) < .5) { window.scrollTo(0, ziel); return; }
-    window.scrollTo(0, start + weg * (1 - rest));
-    gleitet = requestAnimationFrame(schritt);
+    const x = Math.min(1, (jetzt - beginn) / dauer);
+    window.scrollTo(0, start + weg * kurve(x));
+    if (x < 1) gleitet = requestAnimationFrame(schritt);
   };
   gleitet = requestAnimationFrame(schritt);
 }
