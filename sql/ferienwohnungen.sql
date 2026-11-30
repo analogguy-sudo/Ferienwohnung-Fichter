@@ -2,9 +2,11 @@
 -- Einmal im Supabase SQL Editor dieses Projekts ausführen.
 -- Legt zwei Tabellen und den Foto-Ordner „fewo“ an. Ändern dürfen nur die Admin-Adressen.
 
+-- Vor dem Ausführen die echte Admin-Adresse statt admin@beispiel.de eintragen
+-- (steht in UEBERSICHT.md, gehört nicht in dieses öffentliche Repo).
 create or replace function public.is_fewo_admin() returns boolean
   language sql stable set search_path = ''
-  as $$ select lower(coalesce(auth.jwt() ->> 'email', '')) in ('a_t_f@outlook.de', 'fichter_alexander@icloud.com', 'fichter-alexander@outlook.de') $$;
+  as $$ select lower(coalesce(auth.jwt() ->> 'email', '')) in ('admin@beispiel.de') $$;
 
 create table public.fewo_wohnungen (
   id text primary key,

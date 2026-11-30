@@ -58,4 +58,4 @@ Eine neue Webseite für die Ferienwohnungen von Alexanders Vater. Sie ersetzt di
 4. Sprachen: nur Deutsch oder auch Englisch/Spanisch?
 5. Soll der Vater selbst Preise oder belegte Tage ändern können (Admin-Bereich)?
 6. Vorhandenes Material: Fotos, Texte, Name der Seite, bestehende Anzeigen?
-7. Im alten Supabase-Konto alex.t.fichter@gmail.com gibt es ein Projekt „Ferienwohnung Vater“. Gibt es dort Daten, die vor dem Löschen des Kontos gesichert werden sollen?
+7. Im alten Supabase-Konto (Gmail) gibt es ein Projekt „Ferienwohnung Vater“. Gibt es dort Daten, die vor dem Löschen des Kontos gesichert werden sollen?

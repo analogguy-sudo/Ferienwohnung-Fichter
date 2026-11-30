@@ -1,6 +1,6 @@
 # Einrichten (einmalig)
 
-Alles im Supabase-Projekt **Homepage_Alex_2** (https://supabase.com/dashboard, Anmeldung mit fichter_alexander@icloud.com).
+Alles im Supabase-Projekt **Homepage_Alex_2** (https://supabase.com/dashboard, Anmeldung mit dem Supabase-Verwaltungskonto, siehe UEBERSICHT.md).
 
 ## 1. Datenbank
 
